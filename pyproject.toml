@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-portfolio"
+version = "0.1.0"
+description = "Small RAG app over public PEPs"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "streamlit>=1.37",
+  "scikit-learn>=1.5",
+  "numpy>=1.26",
+  "requests>=2.32",
+  "beautifulsoup4>=4.12",
+  "pytest>=8.3",
+  "httpx>=0.27",
+]
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+include = ["app*"]

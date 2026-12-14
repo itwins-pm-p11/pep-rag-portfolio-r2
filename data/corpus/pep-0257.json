@@ -1,0 +1,65 @@
+[
+  {
+    "pep": "257",
+    "title": "Abstract",
+    "section": "Abstract",
+    "text": "This PEP documents the semantics and conventions associated with\nPython docstrings.",
+    "source_url": "https://peps.python.org/pep-0257/"
+  },
+  {
+    "pep": "257",
+    "title": "Rationale",
+    "section": "Rationale",
+    "text": "The aim of this PEP is to standardize the high-level structure of\ndocstrings: what they should contain, and how to say it (without\ntouching on any markup syntax within docstrings). The PEP contains\nconventions, not laws or syntax.\n\n\u201cA universal convention supplies all of maintainability, clarity,\nconsistency, and a foundation for good programming habits too.\nWhat it doesn\u2019t do is insist that you follow it against your will.\nThat\u2019s Python!\u201d \u2014Tim Peters on comp.lang.python, 2001-06-16\n\nIf you violate these conventions, the worst you\u2019ll get is some dirty\nlooks. But some software (such as the Docutils docstring processing\nsystem PEP 256 , PEP 258 ) will be aware of the conventions, so following them\nwill get you the best results.",
+    "source_url": "https://peps.python.org/pep-0257/"
+  },
+  {
+    "pep": "257",
+    "title": "What is a Docstring?",
+    "section": "What is a Docstring?",
+    "text": "A docstring is a string literal that occurs as the first statement in\na module, function, class, or method definition. Such a docstring\nbecomes the __doc__ special attribute of that object.\n\nAll modules should normally have docstrings, and all functions and\nclasses exported by a module should also have docstrings. Public\nmethods (including the __init__ constructor) should also have\ndocstrings. A package may be documented in the module docstring of\nthe __init__.py file in the package directory.\n\nString literals occurring elsewhere in Python code may also act as\ndocumentation. They are not recognized by the Python bytecode\ncompiler and are not accessible as runtime object attributes (i.e. not\nassigned to __doc__ ), but two types of extra docstrings may be\nextracted by software tools:\n\nString literals occurring immediately after a simple assignment at\nthe top level of a module, class, or __init__ method are called\n\u201cattribute docstrings\u201d. String literals occurring immediately after another docstring are\ncalled \u201cadditional docstrings\u201d.\n\nPlease see PEP 258 , \u201cDocutils Design Specification\u201d, for a\ndetailed description of attribute and additional docstrings.\n\nFor consistency, always use \"\"\"triple double quotes\"\"\" around\ndocstrings. Use r\"\"\"raw triple double quotes\"\"\" if you use any\nbackslashes in your docstrings.\n\nThere are two forms of docstrings: one-liners and multi-line\ndocstrings.",
+    "source_url": "https://peps.python.org/pep-0257/"
+  },
+  {
+    "pep": "257",
+    "title": "One-line Docstrings",
+    "section": "One-line Docstrings",
+    "text": "One-liners are for really obvious cases. They should really fit on\none line. For example:\n\nNotes:\n\nTriple quotes are used even though the string fits on one line.\nThis makes it easy to later expand it. The closing quotes are on the same line as the opening quotes. This\nlooks better for one-liners. There\u2019s no blank line either before or after the docstring. The docstring is a phrase ending in a period. It prescribes the\nfunction or method\u2019s effect as a command (\u201cDo this\u201d, \u201cReturn that\u201d),\nnot as a description; e.g. don\u2019t write \u201cReturns the pathname \u2026\u201d. The one-line docstring should NOT be a \u201csignature\u201d reiterating the\nfunction/method parameters (which can be obtained by introspection).\nDon\u2019t do: def function ( a , b ): \"\"\"function(a, b) -> list\"\"\" This type of docstring is only appropriate for C functions (such as\nbuilt-ins), where introspection is not possible. However, the\nnature of the return value cannot be determined by introspection,\nso it should be mentioned. The preferred form for such a docstring\nwould be something like: def function ( a , b ): \"\"\"Do X and return a list.\"\"\" (Of course \u201cDo X\u201d should be replaced by a useful description!)",
+    "source_url": "https://peps.python.org/pep-0257/"
+  },
+  {
+    "pep": "257",
+    "title": "Multi-line Docstrings",
+    "section": "Multi-line Docstrings",
+    "text": "Multi-line docstrings consist of a summary line just like a one-line\ndocstring, followed by a blank line, followed by a more elaborate\ndescription. The summary line may be used by automatic indexing\ntools; it is important that it fits on one line and is separated from\nthe rest of the docstring by a blank line. The summary line may be on\nthe same line as the opening quotes or on the next line. The entire\ndocstring is indented the same as the quotes at its first line (see\nexample below).\n\nInsert a blank line after all docstrings (one-line or multi-line) that\ndocument a class \u2013 generally speaking, the class\u2019s methods are\nseparated from each other by a single blank line, and the docstring\nneeds to be offset from the first method by a blank line.\n\nThe docstring of a script (a stand-alone program) should be usable as\nits \u201cusage\u201d message, printed when the script is invoked with incorrect\nor missing arguments (or perhaps with a \u201c-h\u201d option, for \u201chelp\u201d).\nSuch a docstring should document the script\u2019s function and command\nline syntax, environment variables, and files. Usage messages can be\nfairly elaborate (several screens full) and should be sufficient for a\nnew user to use the command properly, as well as a complete quick\nreference to all options and arguments for the sophisticated user.\n\nThe docstring for a module should generally list the classes,\nexceptions and functions (and any other objects) that are exported by\nthe module, with a one-line summary of each. (These summaries\ngenerally give less detail than the summary line in the object\u2019s\ndocstring.) The docstring for a package (i.e., the docstring of the\npackage\u2019s __init__.py module) should also list the modules and\nsubpackages exported by the package.\n\nThe docstring for a function or method should summarize its behavior\nand document its arguments, return value(s), side effects, exceptions\nraised, and restrictions on when it can be called (all if applicable).\nOptional arguments should be indicated. It should be documented\nwhether keyword arguments are part of the interface.\n\nThe docstring for a class should summarize its behavior and list the\npublic methods and instance variables. If the class is intended to be\nsubclassed, and has an additional interface for subclasses, this\ninterface should be listed separately (in the docstring). The class\nconstructor should be documented in the docstring for its __init__ method. Individual methods should be documented by their own\ndocstring.\n\nIf a class subclasses another class and its behavior is mostly\ninherited from that class, its docstring should mention this and\nsummarize the differences. Use the verb \u201coverride\u201d to indicate that a\nsubclass method replaces a superclass method and does not call the\nsuperclass method; use the verb \u201cextend\u201d to indicate that a subclass\nmethod calls the superclass method (in addition to its own behavior).\n\nDo not use the Emacs convention of mentioning the arguments of\nfunctions or methods in upper case in running text. Python is case\nsensitive and the argument names can be used for keyword arguments, so\nthe docstring should document the correct argument names. It is best\nto list each argument on a separate line. For example:\n\nUnless the entire docstring fits on a line, place the closing quotes\non a line by themselves. This way, Emacs\u2019 fill-paragraph command\ncan be used on it.",
+    "source_url": "https://peps.python.org/pep-0257/"
+  },
+  {
+    "pep": "257",
+    "title": "Handling Docstring Indentation",
+    "section": "Handling Docstring Indentation",
+    "text": "Docstring processing tools will strip a uniform amount of indentation\nfrom the second and further lines of the docstring, equal to the\nminimum indentation of all non-blank lines after the first line. Any\nindentation in the first line of the docstring (i.e., up to the first\nnewline) is insignificant and removed. Relative indentation of later\nlines in the docstring is retained. Blank lines should be removed\nfrom the beginning and end of the docstring.\n\nSince code is much more precise than words, here is an implementation\nof the algorithm:\n\nThe docstring in this example contains two newline characters and is\ntherefore 3 lines long. The first and last lines are blank:\n\nTo illustrate:\n\nOnce trimmed, these docstrings are equivalent:",
+    "source_url": "https://peps.python.org/pep-0257/"
+  },
+  {
+    "pep": "257",
+    "title": "Copyright",
+    "section": "Copyright",
+    "text": "This document has been placed in the public domain.",
+    "source_url": "https://peps.python.org/pep-0257/"
+  },
+  {
+    "pep": "257",
+    "title": "Acknowledgements",
+    "section": "Acknowledgements",
+    "text": "The \u201cSpecification\u201d text comes mostly verbatim from PEP 8 by Guido van Rossum.\n\nThis document borrows ideas from the archives of the Python Doc-SIG .\nThanks to all members past and present.",
+    "source_url": "https://peps.python.org/pep-0257/"
+  },
+  {
+    "pep": "257",
+    "title": "Contents",
+    "section": "Contents",
+    "text": "Abstract Rationale Specification What is a Docstring? One-line Docstrings Multi-line Docstrings Handling Docstring Indentation Copyright Acknowledgements",
+    "source_url": "https://peps.python.org/pep-0257/"
+  }
+]

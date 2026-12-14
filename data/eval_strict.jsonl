@@ -1,0 +1,51 @@
+{"question": "What indentation does PEP 8 prefer?", "answer": "Use 4 spaces per indentation level.", "pep": "8"}
+{"question": "What does PEP 8 say about line length?", "answer": "Limit all lines to a maximum of 79 characters.", "pep": "8"}
+{"question": "What does PEP 8 prefer for indentation method?", "answer": "Spaces are the preferred indentation method.", "pep": "8"}
+{"question": "How should imports usually be written?", "answer": "Imports should usually be on separate lines:", "pep": "8"}
+{"question": "What does PEP 8 say about blank lines in functions?", "answer": "Use blank lines in functions, sparingly, to indicate logical sections.", "pep": "8"}
+{"question": "What is one of the Zen aphorisms?", "answer": "Readability counts.", "pep": "20"}
+{"question": "What does PEP 20 say about simplicity?", "answer": "Simple is better than complex.", "pep": "20"}
+{"question": "What does PEP 20 say about obviousness?", "answer": "There should be one-- and preferably only one --obvious way to do it.", "pep": "20"}
+{"question": "What does PEP 20 say about practicality?", "answer": "Practicality beats purity.", "pep": "20"}
+{"question": "What is the guiding principle in PEP 20 about errors?", "answer": "Errors should never pass silently.", "pep": "20"}
+{"question": "What does PEP 257 document?", "answer": "This PEP documents the semantics and conventions associated with Python docstrings.", "pep": "257"}
+{"question": "What should all modules normally have?", "answer": "All modules should normally have docstrings, and all functions and classes exported by a module should also have docstrings.", "pep": "257"}
+{"question": "What should a one-line docstring do?", "answer": "The docstring is a phrase ending in a period.", "pep": "257"}
+{"question": "What should a function or method docstring summarize?", "answer": "The docstring for a function or method should summarize its behavior and document its arguments, return value(s), side effects, exceptions raised, and restrictions on when it can be called (all if applicable).", "pep": "257"}
+{"question": "What quote marks should docstrings use?", "answer": "For consistency, always use \"\"\"triple double quotes\"\"\" around docstrings.", "pep": "257"}
+{"question": "What does PEP 484 introduce?", "answer": "This PEP introduces a provisional module to provide these standard definitions and tools, along with some conventions for situations where annotations are not available.", "pep": "484"}
+{"question": "What is the most important goal in PEP 484?", "answer": "Of these goals, static analysis is the most important.", "pep": "484"}
+{"question": "What does PEP 484 say about runtime checking?", "answer": "no type checking happens at runtime .", "pep": "484"}
+{"question": "What is the minimum requirement for type checkers?", "answer": "The minimum requirement is to handle the builtin decorators @property , @staticmethod and @classmethod .", "pep": "484"}
+{"question": "What is the meaning of None in a type hint?", "answer": "When used in a type hint, the expression None is considered equivalent to type(None) .", "pep": "484"}
+{"question": "What does PEP 572 define?", "answer": "This is a proposal for creating a way to assign to variables within an expression using the notation NAME := expr .", "pep": "572"}
+{"question": "What is the formal name of the walrus operator?", "answer": "The construct\u2019s formal name is \u201cAssignment Expressions\u201d.", "pep": "572"}
+{"question": "How tightly does := bind?", "answer": "The := operator groups more tightly than a comma in all syntactic positions where it is legal, but less tightly than all other operators, including or , and , not , and conditional expressions ( A if C else B ).", "pep": "572"}
+{"question": "What change does PEP 572 make to dict comprehension order?", "answer": "In a dict comprehension {X: Y for ...} , Y is currently evaluated before X . We propose to change this so that X is evaluated before Y .", "pep": "572"}
+{"question": "What does PEP 572 recommend about spaces around :=?", "answer": "This PEP recommends always putting spaces around := , similar to PEP 8 \u2019s recommendation for = when used for assignment.", "pep": "572"}
+{"question": "What indentation does PEP 8 prefer? (variant 26)", "answer": "Use 4 spaces per indentation level.", "pep": "8"}
+{"question": "What does PEP 8 say about line length? (variant 27)", "answer": "Limit all lines to a maximum of 79 characters.", "pep": "8"}
+{"question": "What does PEP 8 prefer for indentation method? (variant 28)", "answer": "Spaces are the preferred indentation method.", "pep": "8"}
+{"question": "How should imports usually be written? (variant 29)", "answer": "Imports should usually be on separate lines:", "pep": "8"}
+{"question": "What does PEP 8 say about blank lines in functions? (variant 30)", "answer": "Use blank lines in functions, sparingly, to indicate logical sections.", "pep": "8"}
+{"question": "What is one of the Zen aphorisms? (variant 31)", "answer": "Readability counts.", "pep": "20"}
+{"question": "What does PEP 20 say about simplicity? (variant 32)", "answer": "Simple is better than complex.", "pep": "20"}
+{"question": "What does PEP 20 say about obviousness? (variant 33)", "answer": "There should be one-- and preferably only one --obvious way to do it.", "pep": "20"}
+{"question": "What does PEP 20 say about practicality? (variant 34)", "answer": "Practicality beats purity.", "pep": "20"}
+{"question": "What is the guiding principle in PEP 20 about errors? (variant 35)", "answer": "Errors should never pass silently.", "pep": "20"}
+{"question": "What does PEP 257 document? (variant 36)", "answer": "This PEP documents the semantics and conventions associated with Python docstrings.", "pep": "257"}
+{"question": "What should all modules normally have? (variant 37)", "answer": "All modules should normally have docstrings, and all functions and classes exported by a module should also have docstrings.", "pep": "257"}
+{"question": "What should a one-line docstring do? (variant 38)", "answer": "The docstring is a phrase ending in a period.", "pep": "257"}
+{"question": "What should a function or method docstring summarize? (variant 39)", "answer": "The docstring for a function or method should summarize its behavior and document its arguments, return value(s), side effects, exceptions raised, and restrictions on when it can be called (all if applicable).", "pep": "257"}
+{"question": "What quote marks should docstrings use? (variant 40)", "answer": "For consistency, always use \"\"\"triple double quotes\"\"\" around docstrings.", "pep": "257"}
+{"question": "What does PEP 484 introduce? (variant 41)", "answer": "This PEP introduces a provisional module to provide these standard definitions and tools, along with some conventions for situations where annotations are not available.", "pep": "484"}
+{"question": "What is the most important goal in PEP 484? (variant 42)", "answer": "Of these goals, static analysis is the most important.", "pep": "484"}
+{"question": "What does PEP 484 say about runtime checking? (variant 43)", "answer": "no type checking happens at runtime .", "pep": "484"}
+{"question": "What is the minimum requirement for type checkers? (variant 44)", "answer": "The minimum requirement is to handle the builtin decorators @property , @staticmethod and @classmethod .", "pep": "484"}
+{"question": "What is the meaning of None in a type hint? (variant 45)", "answer": "When used in a type hint, the expression None is considered equivalent to type(None) .", "pep": "484"}
+{"question": "What does PEP 572 define? (variant 46)", "answer": "This is a proposal for creating a way to assign to variables within an expression using the notation NAME := expr .", "pep": "572"}
+{"question": "What is the formal name of the walrus operator? (variant 47)", "answer": "The construct\u2019s formal name is \u201cAssignment Expressions\u201d.", "pep": "572"}
+{"question": "How tightly does := bind? (variant 48)", "answer": "The := operator groups more tightly than a comma in all syntactic positions where it is legal, but less tightly than all other operators, including or , and , not , and conditional expressions ( A if C else B ).", "pep": "572"}
+{"question": "What change does PEP 572 make to dict comprehension order? (variant 49)", "answer": "In a dict comprehension {X: Y for ...} , Y is currently evaluated before X . We propose to change this so that X is evaluated before Y .", "pep": "572"}
+{"question": "What does PEP 572 recommend about spaces around :=? (variant 50)", "answer": "This PEP recommends always putting spaces around := , similar to PEP 8 \u2019s recommendation for = when used for assignment.", "pep": "572"}
+{"question": "What indentation does PEP 8 prefer? (variant 51)", "answer": "Use 4 spaces per indentation level.", "pep": "8"}
