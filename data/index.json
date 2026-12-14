@@ -1,0 +1,873 @@
+{
+  "num_sections": 124,
+  "sections": [
+    {
+      "pep": "8",
+      "title": "Introduction",
+      "section": "Introduction",
+      "text": "This document gives coding conventions for the Python code comprising\nthe standard library in the main Python distribution. Please see the\ncompanion informational PEP describing style guidelines for the C code\nin the C implementation of Python .\n\nThis document and PEP 257 (Docstring Conventions) were adapted from\nGuido\u2019s original Python Style Guide essay, with some additions from\nBarry\u2019s style guide [2] .\n\nThis style guide evolves over time as additional conventions are\nidentified and past conventions are rendered obsolete by changes in\nthe language itself.\n\nMany projects have their own coding style guidelines. In the event of any\nconflicts, such project-specific guides take precedence for that project.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "A Foolish Consistency is the Hobgoblin of Little Minds",
+      "section": "A Foolish Consistency is the Hobgoblin of Little Minds",
+      "text": "One of Guido\u2019s key insights is that code is read much more often than\nit is written. The guidelines provided here are intended to improve\nthe readability of code and make it consistent across the wide\nspectrum of Python code. As PEP 20 says, \u201cReadability counts\u201d.\n\nA style guide is about consistency. Consistency with this style guide\nis important. Consistency within a project is more important.\nConsistency within one module or function is the most important.\n\nHowever, know when to be inconsistent \u2013 sometimes style guide\nrecommendations just aren\u2019t applicable. When in doubt, use your best\njudgment. Look at other examples and decide what looks best. And\ndon\u2019t hesitate to ask!\n\nIn particular: do not break backwards compatibility just to comply with\nthis PEP!\n\nSome other good reasons to ignore a particular guideline:\n\nWhen applying the guideline would make the code less readable, even\nfor someone who is used to reading code that follows this PEP. To be consistent with surrounding code that also breaks it (maybe\nfor historic reasons) \u2013 although this is also an opportunity to\nclean up someone else\u2019s mess (in true XP style). Because the code in question predates the introduction of the\nguideline and there is no other reason to be modifying that code. When the code needs to remain compatible with older versions of\nPython that don\u2019t support the feature recommended by the style guide.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Indentation",
+      "section": "Indentation",
+      "text": "Use 4 spaces per indentation level.\n\nContinuation lines should align wrapped elements either vertically\nusing Python\u2019s implicit line joining inside parentheses, brackets and\nbraces, or using a hanging indent [1] . When using a hanging\nindent the following should be considered; there should be no\narguments on the first line and further indentation should be used to\nclearly distinguish itself as a continuation line:\n\nThe 4-space rule is optional for continuation lines.\n\nOptional:\n\nWhen the conditional part of an if -statement is long enough to require\nthat it be written across multiple lines, it\u2019s worth noting that the\ncombination of a two character keyword (i.e. if ), plus a single space,\nplus an opening parenthesis creates a natural 4-space indent for the\nsubsequent lines of the multiline conditional. This can produce a visual\nconflict with the indented suite of code nested inside the if -statement,\nwhich would also naturally be indented to 4 spaces. This PEP takes no\nexplicit position on how (or whether) to further visually distinguish such\nconditional lines from the nested suite inside the if -statement.\nAcceptable options in this situation include, but are not limited to:\n\n(Also see the discussion of whether to break before or after binary\noperators below.)\n\nThe closing brace/bracket/parenthesis on multiline constructs may\neither line up under the first non-whitespace character of the last\nline of list, as in:\n\nor it may be lined up under the first character of the line that\nstarts the multiline construct, as in:",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Tabs or Spaces?",
+      "section": "Tabs or Spaces?",
+      "text": "Spaces are the preferred indentation method.\n\nTabs should be used solely to remain consistent with code that is\nalready indented with tabs.\n\nPython disallows mixing tabs and spaces for indentation.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Maximum Line Length",
+      "section": "Maximum Line Length",
+      "text": "Limit all lines to a maximum of 79 characters.\n\nFor flowing long blocks of text with fewer structural restrictions\n(docstrings or comments), the line length should be limited to 72\ncharacters.\n\nLimiting the required editor window width makes it possible to have\nseveral files open side by side, and works well when using code\nreview tools that present the two versions in adjacent columns.\n\nThe default wrapping in most tools disrupts the visual structure of the\ncode, making it more difficult to understand. The limits are chosen to\navoid wrapping in editors with the window width set to 80, even\nif the tool places a marker glyph in the final column when wrapping\nlines. Some web based tools may not offer dynamic line wrapping at all.\n\nSome teams strongly prefer a longer line length. For code maintained\nexclusively or primarily by a team that can reach agreement on this\nissue, it is okay to increase the line length limit up to 99 characters,\nprovided that comments and docstrings are still wrapped at 72\ncharacters.\n\nThe Python standard library is conservative and requires limiting\nlines to 79 characters (and docstrings/comments to 72).\n\nThe preferred way of wrapping long lines is by using Python\u2019s implied\nline continuation inside parentheses, brackets and braces. Long lines\ncan be broken over multiple lines by wrapping expressions in\nparentheses. These should be used in preference to using a backslash\nfor line continuation.\n\nBackslashes may still be appropriate at times. For example, long,\nmultiple with -statements could not use implicit continuation\nbefore Python 3.10, so backslashes were acceptable for that case:\n\n(See the previous discussion on multiline if-statements for further\nthoughts on the indentation of such multiline with -statements.)\n\nAnother such case is with assert statements.\n\nMake sure to indent the continued line appropriately.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Should a Line Break Before or After a Binary Operator?",
+      "section": "Should a Line Break Before or After a Binary Operator?",
+      "text": "For decades the recommended style was to break after binary operators.\nBut this can hurt readability in two ways: the operators tend to get\nscattered across different columns on the screen, and each operator is\nmoved away from its operand and onto the previous line. Here, the eye\nhas to do extra work to tell which items are added and which are\nsubtracted:\n\nTo solve this readability problem, mathematicians and their publishers\nfollow the opposite convention. Donald Knuth explains the traditional\nrule in his Computers and Typesetting series: \u201cAlthough formulas\nwithin a paragraph always break after binary operations and relations,\ndisplayed formulas always break before binary operations\u201d [3] .\n\nFollowing the tradition from mathematics usually results in more\nreadable code:\n\nIn Python code, it is permissible to break before or after a binary\noperator, as long as the convention is consistent locally. For new\ncode Knuth\u2019s style is suggested.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Blank Lines",
+      "section": "Blank Lines",
+      "text": "Surround top-level function and class definitions with two blank\nlines.\n\nMethod definitions inside a class are surrounded by a single blank\nline.\n\nExtra blank lines may be used (sparingly) to separate groups of\nrelated functions. Blank lines may be omitted between a bunch of\nrelated one-liners (e.g. a set of dummy implementations).\n\nUse blank lines in functions, sparingly, to indicate logical sections.\n\nPython accepts the control-L (i.e. ^L) form feed character as\nwhitespace; many tools treat these characters as page separators, so\nyou may use them to separate pages of related sections of your file.\nNote, some editors and web-based code viewers may not recognize\ncontrol-L as a form feed and will show another glyph in its place.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Source File Encoding",
+      "section": "Source File Encoding",
+      "text": "Code in the core Python distribution should always use UTF-8, and should not\nhave an encoding declaration.\n\nIn the standard library, non-UTF-8 encodings should be used only for\ntest purposes. Use non-ASCII characters sparingly, preferably only to\ndenote places and human names. If using non-ASCII characters as data,\navoid noisy Unicode characters like z\u0361\u032f\u032fa\u0327\u034e\u033al\u0321\u0353\u032bg\u0339\u0332o\u0321\u033c\u0318 and byte order\nmarks.\n\nAll identifiers in the Python standard library MUST use ASCII-only\nidentifiers, and SHOULD use English words wherever feasible (in many\ncases, abbreviations and technical terms are used which aren\u2019t\nEnglish).\n\nOpen source projects with a global audience are encouraged to adopt a\nsimilar policy.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Imports",
+      "section": "Imports",
+      "text": "Imports should usually be on separate lines: # Correct: import os import sys # Wrong: import sys , os It\u2019s okay to say this though: # Correct: from subprocess import Popen , PIPE Imports are always put at the top of the file, just after any module\ncomments and docstrings, and before module globals and constants. Imports should be grouped in the following order: Standard library imports. Related third party imports. Local application/library specific imports. You should put a blank line between each group of imports. Absolute imports are recommended, as they are usually more readable\nand tend to be better behaved (or at least give better error\nmessages) if the import system is incorrectly configured (such as\nwhen a directory inside a package ends up on sys.path ): import mypkg.sibling from mypkg import sibling from mypkg.sibling import example However, explicit relative imports are an acceptable alternative to\nabsolute imports, especially when dealing with complex package layouts\nwhere using absolute imports would be unnecessarily verbose: from . import sibling from .sibling import example Standard library code should avoid complex package layouts and always\nuse absolute imports. When importing a class from a class-containing module, it\u2019s usually\nokay to spell this: from myclass import MyClass from foo.bar.yourclass import YourClass If this spelling causes local name clashes, then spell them explicitly: import myclass import foo.bar.yourclass and use myclass.MyClass and foo.bar.yourclass.YourClass . Wildcard imports ( from <module> import * ) should be avoided, as\nthey make it unclear which names are present in the namespace,\nconfusing both readers and many automated tools. There is one\ndefensible use case for a wildcard import, which is to republish an\ninternal interface as part of a public API (for example, overwriting\na pure Python implementation of an interface with the definitions\nfrom an optional accelerator module and exactly which definitions\nwill be overwritten isn\u2019t known in advance). When republishing names this way, the guidelines below regarding\npublic and internal interfaces still apply.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Module Level Dunder Names",
+      "section": "Module Level Dunder Names",
+      "text": "Module level \u201cdunders\u201d (i.e. names with two leading and two trailing\nunderscores) such as __all__ , __author__ , __version__ ,\netc. should be placed after the module docstring but before any import\nstatements except from __future__ imports. Python mandates that\nfuture-imports must appear in the module before any other code except\ndocstrings:",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "String Quotes",
+      "section": "String Quotes",
+      "text": "In Python, single-quoted strings and double-quoted strings are the\nsame. This PEP does not make a recommendation for this. Pick a rule\nand stick to it. When a string contains single or double quote\ncharacters, however, use the other one to avoid backslashes in the\nstring. It improves readability.\n\nFor triple-quoted strings, always use double quote characters to be\nconsistent with the docstring convention in PEP 257 .",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Pet Peeves",
+      "section": "Pet Peeves",
+      "text": "Avoid extraneous whitespace in the following situations:\n\nImmediately inside parentheses, brackets or braces: # Correct: spam ( ham [ 1 ], { eggs : 2 }) # Wrong: spam ( ham [ 1 ], { eggs : 2 } ) Between a trailing comma and a following close parenthesis: # Correct: foo = ( 0 ,) # Wrong: bar = ( 0 , ) Immediately before a comma, semicolon, or colon: # Correct: if x == 4 : print ( x , y ); x , y = y , x # Wrong: if x == 4 : print ( x , y ) ; x , y = y , x However, in a slice the colon acts like a binary operator, and\nshould have equal amounts on either side (treating it as the\noperator with the lowest priority). In an extended slice, both\ncolons must have the same amount of spacing applied. Exception:\nwhen a slice parameter is omitted, the space is omitted: # Correct: ham [ 1 : 9 ], ham [ 1 : 9 : 3 ], ham [: 9 : 3 ], ham [ 1 :: 3 ], ham [ 1 : 9 :] ham [ lower : upper ], ham [ lower : upper :], ham [ lower :: step ] ham [ lower + offset : upper + offset ] ham [: upper_fn ( x ) : step_fn ( x )], ham [:: step_fn ( x )] ham [ lower + offset : upper + offset ] # Wrong: ham [ lower + offset : upper + offset ] ham [ 1 : 9 ], ham [ 1 : 9 ], ham [ 1 : 9 : 3 ] ham [ lower : : step ] ham [ : upper ] Immediately before the open parenthesis that starts the argument\nlist of a function call: # Correct: spam ( 1 ) # Wrong: spam ( 1 ) Immediately before the open parenthesis that starts an indexing or\nslicing: # Correct: dct [ 'key' ] = lst [ index ] # Wrong: dct [ 'key' ] = lst [ index ] More than one space around an assignment (or other) operator to\nalign it with another: # Correct: x = 1 y = 2 long_variable = 3 # Wrong: x = 1 y = 2 long_variable = 3",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Other Recommendations",
+      "section": "Other Recommendations",
+      "text": "Avoid trailing whitespace anywhere. Because it\u2019s usually invisible,\nit can be confusing: e.g. a backslash followed by a space and a\nnewline does not count as a line continuation marker. Some editors\ndon\u2019t preserve it and many projects (like CPython itself) have\npre-commit hooks that reject it. Always surround these binary operators with a single space on either\nside: assignment ( = ), augmented assignment ( += , -= etc.), comparisons ( == , < , > , != , <= , >= , in , not in , is , is not ), Booleans ( and , or , not ). If operators with different priorities are used, consider adding\nwhitespace around the operators with the lowest priority(ies). Use\nyour own judgment; however, never use more than one space, and\nalways have the same amount of whitespace on both sides of a binary\noperator: # Correct: i = i + 1 submitted += 1 x = x * 2 - 1 hypot2 = x * x + y * y c = ( a + b ) * ( a - b ) # Wrong: i = i + 1 submitted += 1 x = x * 2 - 1 hypot2 = x * x + y * y c = ( a + b ) * ( a - b ) Function annotations should use the normal rules for colons and\nalways have spaces around the -> arrow if present. (See Function Annotations below for more about function annotations.): # Correct: def munge ( input : AnyStr ): ... def munge () -> PosInt : ... # Wrong: def munge ( input : AnyStr ): ... def munge () -> PosInt : ... Don\u2019t use spaces around the = sign when used to indicate a\nkeyword argument, or when used to indicate a default value for an unannotated function parameter: # Correct: def complex ( real , imag = 0.0 ): return magic ( r = real , i = imag ) # Wrong: def complex ( real , imag = 0.0 ): return magic ( r = real , i = imag ) When combining an argument annotation with a default value, however, do use\nspaces around the = sign: # Correct: def munge ( sep : AnyStr = None ): ... def munge ( input : AnyStr , sep : AnyStr = None , limit = 1000 ): ... # Wrong: def munge ( input : AnyStr = None ): ... def munge ( input : AnyStr , limit = 1000 ): ... Compound statements (multiple statements on the same line) are\ngenerally discouraged: # Correct: if foo == 'blah' : do_blah_thing () do_one () do_two () do_three () Rather not: # Wrong: if foo == 'blah' : do_blah_thing () do_one (); do_two (); do_three () While sometimes it\u2019s okay to put an if/for/while with a small body\non the same line, never do this for multi-clause statements. Also\navoid folding such long lines! Rather not: # Wrong: if foo == 'blah' : do_blah_thing () for x in lst : total += x while t < 10 : t = delay () Definitely not: # Wrong: if foo == 'blah' : do_blah_thing () else : do_non_blah_thing () try : something () finally : cleanup () do_one (); do_two (); do_three ( long , argument , list , like , this ) if foo == 'blah' : one (); two (); three ()",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "When to Use Trailing Commas",
+      "section": "When to Use Trailing Commas",
+      "text": "Trailing commas are usually optional, except they are mandatory when\nmaking a tuple of one element. For clarity, it is recommended to\nsurround the latter in (technically redundant) parentheses:\n\nWhen trailing commas are redundant, they are often helpful when a\nversion control system is used, when a list of values, arguments or\nimported items is expected to be extended over time. The pattern is\nto put each value (etc.) on a line by itself, always adding a trailing\ncomma, and add the close parenthesis/bracket/brace on the next line.\nHowever it does not make sense to have a trailing comma on the same\nline as the closing delimiter (except in the above case of singleton\ntuples):",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Comments",
+      "section": "Comments",
+      "text": "Comments that contradict the code are worse than no comments. Always\nmake a priority of keeping the comments up-to-date when the code\nchanges!\n\nComments should be complete sentences. The first word should be\ncapitalized, unless it is an identifier that begins with a lower case\nletter (never alter the case of identifiers!).\n\nBlock comments generally consist of one or more paragraphs built out of\ncomplete sentences, with each sentence ending in a period.\n\nYou should use one or two spaces after a sentence-ending period in\nmulti-sentence comments, except after the final sentence.\n\nEnsure that your comments are clear and easily understandable to other\nspeakers of the language you are writing in.\n\nPython coders from non-English speaking countries: please write your\ncomments in English, unless you are 120% sure that the code will never\nbe read by people who don\u2019t speak your language.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Block Comments",
+      "section": "Block Comments",
+      "text": "Block comments generally apply to some (or all) code that follows\nthem, and are indented to the same level as that code. Each line of a\nblock comment starts with a # and a single space (unless it is\nindented text inside the comment).\n\nParagraphs inside a block comment are separated by a line containing a\nsingle # .",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Inline Comments",
+      "section": "Inline Comments",
+      "text": "Use inline comments sparingly.\n\nAn inline comment is a comment on the same line as a statement.\nInline comments should be separated by at least two spaces from the\nstatement. They should start with a # and a single space.\n\nInline comments are unnecessary and in fact distracting if they state\nthe obvious. Don\u2019t do this:\n\nBut sometimes, this is useful:",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Documentation Strings",
+      "section": "Documentation Strings",
+      "text": "Conventions for writing good documentation strings\n(a.k.a. \u201cdocstrings\u201d) are immortalized in PEP 257 .\n\nWrite docstrings for all public modules, functions, classes, and\nmethods. Docstrings are not necessary for non-public methods, but\nyou should have a comment that describes what the method does. This\ncomment should appear after the def line. PEP 257 describes good docstring conventions. Note that most\nimportantly, the \"\"\" that ends a multiline docstring should be\non a line by itself: \"\"\"Return a foobang Optional plotz says to frobnicate the bizbaz first. \"\"\" For one liner docstrings, please keep the closing \"\"\" on\nthe same line: \"\"\"Return an ex-parrot.\"\"\"",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Naming Conventions",
+      "section": "Naming Conventions",
+      "text": "The naming conventions of Python\u2019s library are a bit of a mess, so\nwe\u2019ll never get this completely consistent \u2013 nevertheless, here are\nthe currently recommended naming standards. New modules and packages\n(including third party frameworks) should be written to these\nstandards, but where an existing library has a different style,\ninternal consistency is preferred.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Overriding Principle",
+      "section": "Overriding Principle",
+      "text": "Names that are visible to the user as public parts of the API should\nfollow conventions that reflect usage rather than implementation.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Descriptive: Naming Styles",
+      "section": "Descriptive: Naming Styles",
+      "text": "There are a lot of different naming styles. It helps to be able to\nrecognize what naming style is being used, independently from what\nthey are used for.\n\nThe following naming styles are commonly distinguished:\n\nb (single lowercase letter) B (single uppercase letter) lowercase lower_case_with_underscores UPPERCASE UPPER_CASE_WITH_UNDERSCORES CapitalizedWords (or CapWords, or CamelCase \u2013 so named because\nof the bumpy look of its letters [4] ). This is also sometimes known\nas StudlyCaps. Note: When using acronyms in CapWords, capitalize all the\nletters of the acronym. Thus HTTPServerError is better than\nHttpServerError. mixedCase (differs from CapitalizedWords by initial lowercase\ncharacter!) Capitalized_Words_With_Underscores (ugly!)\n\nThere\u2019s also the style of using a short unique prefix to group related\nnames together. This is not used much in Python, but it is mentioned\nfor completeness. For example, the os.stat() function returns a\ntuple whose items traditionally have names like st_mode , st_size , st_mtime and so on. (This is done to emphasize the\ncorrespondence with the fields of the POSIX system call struct, which\nhelps programmers familiar with that.)\n\nThe X11 library uses a leading X for all its public functions. In\nPython, this style is generally deemed unnecessary because attribute\nand method names are prefixed with an object, and function names are\nprefixed with a module name.\n\nIn addition, the following special forms using leading or trailing\nunderscores are recognized (these can generally be combined with any\ncase convention):\n\n_single_leading_underscore : weak \u201cinternal use\u201d indicator.\nE.g. from M import * does not import objects whose names start\nwith an underscore. single_trailing_underscore_ : used by convention to avoid\nconflicts with Python keyword, e.g. : tkinter . Toplevel ( master , class_ = 'ClassName' ) __double_leading_underscore : when naming a class attribute,\ninvokes name mangling (inside class FooBar, __boo becomes _FooBar__boo ; see below). __double_leading_and_trailing_underscore__ : \u201cmagic\u201d objects or\nattributes that live in user-controlled namespaces.\nE.g. __init__ , __import__ or __file__ . Never invent\nsuch names; only use them as documented.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Public and Internal Interfaces",
+      "section": "Public and Internal Interfaces",
+      "text": "Any backwards compatibility guarantees apply only to public interfaces.\nAccordingly, it is important that users be able to clearly distinguish\nbetween public and internal interfaces.\n\nDocumented interfaces are considered public, unless the documentation\nexplicitly declares them to be provisional or internal interfaces exempt\nfrom the usual backwards compatibility guarantees. All undocumented\ninterfaces should be assumed to be internal.\n\nTo better support introspection, modules should explicitly declare the\nnames in their public API using the __all__ attribute. Setting __all__ to an empty list indicates that the module has no public API.\n\nEven with __all__ set appropriately, internal interfaces (packages,\nmodules, classes, functions, attributes or other names) should still be\nprefixed with a single leading underscore.\n\nAn interface is also considered internal if any containing namespace\n(package, module or class) is considered internal.\n\nImported names should always be considered an implementation detail.\nOther modules must not rely on indirect access to such imported names\nunless they are an explicitly documented part of the containing module\u2019s\nAPI, such as os.path or a package\u2019s __init__ module that exposes\nfunctionality from submodules.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Programming Recommendations",
+      "section": "Programming Recommendations",
+      "text": "Code should be written in a way that does not disadvantage other\nimplementations of Python (PyPy, Jython, IronPython, Cython, Psyco,\nand such). For example, do not rely on CPython\u2019s efficient implementation of\nin-place string concatenation for statements in the form a += b or a = a + b . This optimization is fragile even in CPython (it\nonly works for some types) and isn\u2019t present at all in implementations\nthat don\u2019t use refcounting. In performance sensitive parts of the\nlibrary, the ''.join() form should be used instead. This will\nensure that concatenation occurs in linear time across various\nimplementations. Comparisons to singletons like None should always be done with is or is not , never the equality operators. Also, beware of writing if x when you really mean if x is not None \u2013 e.g. when testing whether a variable or argument that\ndefaults to None was set to some other value. The other value might\nhave a type (such as a container) that could be false in a boolean\ncontext! Use is not operator rather than not ... is . While both\nexpressions are functionally identical, the former is more readable\nand preferred: # Correct: if foo is not None : # Wrong: if not foo is None : When implementing ordering operations with rich comparisons, it is\nbest to implement all six operations ( __eq__ , __ne__ , __lt__ , __le__ , __gt__ , __ge__ ) rather than relying\non other code to only exercise a particular comparison. To minimize the effort involved, the functools.total_ordering() decorator provides a tool to generate missing comparison methods. PEP 207 indicates that reflexivity rules are assumed by Python.\nThus, the interpreter may swap y > x with x < y , y >= x with x <= y , and may swap the arguments of x == y and x != y . The sort() and min() operations are guaranteed to use\nthe < operator and the max() function uses the > operator. However, it is best to implement all six operations so\nthat confusion doesn\u2019t arise in other contexts. Always use a def statement instead of an assignment statement that binds\na lambda expression directly to an identifier: # Correct: def f ( x ): return 2 * x # Wrong: f = lambda x : 2 * x The first form means that the name of the resulting function object is\nspecifically \u2018f\u2019 instead of the generic \u2018<lambda>\u2019. This is more\nuseful for tracebacks and string representations in general. The use\nof the assignment statement eliminates the sole benefit a lambda\nexpression can offer over an explicit def statement (i.e. that it can\nbe embedded inside a larger expression) Derive exceptions from Exception rather than BaseException .\nDirect inheritance from BaseException is reserved for exceptions\nwhere catching them is almost always the wrong thing to do. Design exception hierarchies based on the distinctions that code catching the exceptions is likely to need, rather than the locations\nwhere the exceptions are raised. Aim to answer the question\n\u201cWhat went wrong?\u201d programmatically, rather than only stating that\n\u201cA problem occurred\u201d (see PEP 3151 for an example of this lesson being\nlearned for the builtin exception hierarchy) Class naming conventions apply here, although you should add the\nsuffix \u201cError\u201d to your exception classes if the exception is an\nerror. Non-error exceptions that are used for non-local flow control\nor other forms of signaling need no special suffix. Use exception chaining appropriately. raise X from Y should be used to indicate explicit replacement without losing the\noriginal traceback. When deliberately replacing an inner exception (using raise X from None ), ensure that relevant details are transferred to the new\nexception (such as preserving the attribute name when converting\nKeyError to AttributeError, or embedding the text of the original\nexception in the new exception message). When catching exceptions, mention specific exceptions whenever\npossible instead of using a bare except: clause: try : import platform_specific_module except ImportError : platform_specific_module = None A bare except: clause will catch SystemExit and\nKeyboardInterrupt exceptions, making it harder to interrupt a\nprogram with Control-C, and can disguise other problems. If you\nwant to catch all exceptions that signal program errors, use except Exception: (bare except is equivalent to except BaseException: ). A good rule of thumb is to limit use of bare \u2018except\u2019 clauses to two\ncases: If the exception handler will be printing out or logging the\ntraceback; at least the user will be aware that an error has\noccurred. If the code needs to do some cleanup work, but then lets the\nexception propagate upwards with raise . try...finally can be a better way to handle this case. When catching operating system errors, prefer the explicit exception\nhierarchy introduced in Python 3.3 over introspection of errno values. Additionally, for all try/except clauses, limit the try clause\nto the absolute minimum amount of code necessary. Again, this\navoids masking bugs: # Correct: try : value = collection [ key ] except KeyError : return key_not_found ( key ) else : return handle_value ( value ) # Wrong: try : # Too broad! return handle_value ( collection [ key ]) except KeyError : # Will also catch KeyError raised by handle_value() return key_not_found ( key ) When a resource is local to a particular section of code, use a with statement to ensure it is cleaned up promptly and reliably\nafter use. A try/finally statement is also acceptable. Context managers should be invoked through separate functions or methods\nwhenever they do something other than acquire and release resources: # Correct: with conn . begin_transaction (): do_stuff_in_transaction ( conn ) # Wrong: with conn : do_stuff_in_transaction ( conn ) The latter example doesn\u2019t provide any information to indicate that\nthe __enter__ and __exit__ methods are doing something other\nthan closing the connection after a transaction. Being explicit is\nimportant in this case. Be consistent in return statements. Either all return statements in\na function should return an expression, or none of them should. If\nany return statement returns an expression, any return statements\nwhere no value is returned should explicitly state this as return None , and an explicit return statement should be present at the\nend of the function (if reachable): # Correct: def foo ( x ): if x >= 0 : return math . sqrt ( x ) else : return None def bar ( x ): if x < 0 : return None return math . sqrt ( x ) # Wrong: def foo ( x ): if x >= 0 : return math . sqrt ( x ) def bar ( x ): if x < 0 : return return math . sqrt ( x ) Use ''.startswith() and ''.endswith() instead of string\nslicing to check for prefixes or suffixes. startswith() and endswith() are cleaner and less error prone: # Correct: if foo . startswith ( 'bar' ): # Wrong: if foo [: 3 ] == 'bar' : Object type comparisons should always use isinstance() instead of\ncomparing types directly: # Correct: if isinstance ( obj , int ): # Wrong: if type ( obj ) is type ( 1 ): For sequences, (strings, lists, tuples), use the fact that empty\nsequences are false: # Correct: if not seq : if seq : # Wrong: if len ( seq ): if not len ( seq ): Don\u2019t write string literals that rely on significant trailing\nwhitespace. Such trailing whitespace is visually indistinguishable\nand some editors (or more recently, reindent.py) will trim them. Don\u2019t compare boolean values to True or False using == : # Correct: if greeting : # Wrong: if greeting == True : Worse: # Wrong: if greeting is True : Use of the flow control statements return / break / continue within the finally suite of a try...finally , where the flow control\nstatement would jump outside the finally suite, is discouraged. This\nis because such statements will implicitly cancel any active exception\nthat is propagating through the finally suite: # Wrong: def foo (): try : 1 / 0 finally : return 42",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Function Annotations",
+      "section": "Function Annotations",
+      "text": "With the acceptance of PEP 484 , the style rules for function\nannotations have changed.\n\nFunction annotations should use PEP 484 syntax (there are some\nformatting recommendations for annotations in the previous section). The experimentation with annotation styles that was recommended\npreviously in this PEP is no longer encouraged. However, outside the stdlib, experiments within the rules of PEP 484 are now encouraged. For example, marking up a large third party\nlibrary or application with PEP 484 style type annotations,\nreviewing how easy it was to add those annotations, and observing\nwhether their presence increases code understandability. The Python standard library should be conservative in adopting such\nannotations, but their use is allowed for new code and for big\nrefactorings. For code that wants to make a different use of function annotations\nit is recommended to put a comment of the form: # type: ignore near the top of the file; this tells type checkers to ignore all\nannotations. (More fine-grained ways of disabling complaints from\ntype checkers can be found in PEP 484 .) Like linters, type checkers are optional, separate tools. Python\ninterpreters by default should not issue any messages due to type\nchecking and should not alter their behavior based on annotations. Users who don\u2019t want to use type checkers are free to ignore them.\nHowever, it is expected that users of third party library packages\nmay want to run type checkers over those packages. For this purpose PEP 484 recommends the use of stub files: .pyi files that are read\nby the type checker in preference of the corresponding .py files.\nStub files can be distributed with a library, or separately (with\nthe library author\u2019s permission) through the typeshed repo [5] .",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Variable Annotations",
+      "section": "Variable Annotations",
+      "text": "PEP 526 introduced variable annotations. The style recommendations for them are\nsimilar to those on function annotations described above:\n\nAnnotations for module level variables, class and instance variables,\nand local variables should have a single space after the colon. There should be no space before the colon. If an assignment has a right hand side, then the equality sign should have\nexactly one space on both sides: # Correct: code : int class Point : coords : Tuple [ int , int ] label : str = '<unknown>' # Wrong: code : int # No space after colon code : int # Space before colon class Test : result : int = 0 # No spaces around equality sign Although the PEP 526 is accepted for Python 3.6, the variable annotation\nsyntax is the preferred syntax for stub files on all versions of Python\n(see PEP 484 for details).\n\nFootnotes",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Copyright",
+      "section": "Copyright",
+      "text": "This document has been placed in the public domain.",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "8",
+      "title": "Contents",
+      "section": "Contents",
+      "text": "Introduction A Foolish Consistency is the Hobgoblin of Little Minds Code Lay-out Indentation Tabs or Spaces? Maximum Line Length Should a Line Break Before or After a Binary Operator? Blank Lines Source File Encoding Imports Module Level Dunder Names String Quotes Whitespace in Expressions and Statements Pet Peeves Other Recommendations When to Use Trailing Commas Comments Block Comments Inline Comments Documentation Strings Naming Conventions Overriding Principle Descriptive: Naming Styles Prescriptive: Naming Conventions Names to Avoid ASCII Compatibility Package and Module Names Class Names Type Variable Names Exception Names Global Variable Names Function and Variable Names Function and Method Arguments Method Names and Instance Variables Constants Designing for Inheritance Public and Internal Interfaces Programming Recommendations Function Annotations Variable Annotations References Copyright",
+      "source_url": "https://peps.python.org/pep-0008/"
+    },
+    {
+      "pep": "20",
+      "title": "Abstract",
+      "section": "Abstract",
+      "text": "Long time Pythoneer Tim Peters succinctly channels the BDFL\u2019s guiding\nprinciples for Python\u2019s design into 20 aphorisms, only 19 of which\nhave been written down.",
+      "source_url": "https://peps.python.org/pep-0020/"
+    },
+    {
+      "pep": "20",
+      "title": "References",
+      "section": "References",
+      "text": "Originally posted to comp . lang . python/python-list @ python . org under a\nthread called \u201cThe Way of Python\u201d",
+      "source_url": "https://peps.python.org/pep-0020/"
+    },
+    {
+      "pep": "20",
+      "title": "Copyright",
+      "section": "Copyright",
+      "text": "This document has been placed in the public domain.",
+      "source_url": "https://peps.python.org/pep-0020/"
+    },
+    {
+      "pep": "20",
+      "title": "Contents",
+      "section": "Contents",
+      "text": "Abstract The Zen of Python Easter Egg References Copyright",
+      "source_url": "https://peps.python.org/pep-0020/"
+    },
+    {
+      "pep": "257",
+      "title": "Abstract",
+      "section": "Abstract",
+      "text": "This PEP documents the semantics and conventions associated with\nPython docstrings.",
+      "source_url": "https://peps.python.org/pep-0257/"
+    },
+    {
+      "pep": "257",
+      "title": "Rationale",
+      "section": "Rationale",
+      "text": "The aim of this PEP is to standardize the high-level structure of\ndocstrings: what they should contain, and how to say it (without\ntouching on any markup syntax within docstrings). The PEP contains\nconventions, not laws or syntax.\n\n\u201cA universal convention supplies all of maintainability, clarity,\nconsistency, and a foundation for good programming habits too.\nWhat it doesn\u2019t do is insist that you follow it against your will.\nThat\u2019s Python!\u201d \u2014Tim Peters on comp.lang.python, 2001-06-16\n\nIf you violate these conventions, the worst you\u2019ll get is some dirty\nlooks. But some software (such as the Docutils docstring processing\nsystem PEP 256 , PEP 258 ) will be aware of the conventions, so following them\nwill get you the best results.",
+      "source_url": "https://peps.python.org/pep-0257/"
+    },
+    {
+      "pep": "257",
+      "title": "What is a Docstring?",
+      "section": "What is a Docstring?",
+      "text": "A docstring is a string literal that occurs as the first statement in\na module, function, class, or method definition. Such a docstring\nbecomes the __doc__ special attribute of that object.\n\nAll modules should normally have docstrings, and all functions and\nclasses exported by a module should also have docstrings. Public\nmethods (including the __init__ constructor) should also have\ndocstrings. A package may be documented in the module docstring of\nthe __init__.py file in the package directory.\n\nString literals occurring elsewhere in Python code may also act as\ndocumentation. They are not recognized by the Python bytecode\ncompiler and are not accessible as runtime object attributes (i.e. not\nassigned to __doc__ ), but two types of extra docstrings may be\nextracted by software tools:\n\nString literals occurring immediately after a simple assignment at\nthe top level of a module, class, or __init__ method are called\n\u201cattribute docstrings\u201d. String literals occurring immediately after another docstring are\ncalled \u201cadditional docstrings\u201d.\n\nPlease see PEP 258 , \u201cDocutils Design Specification\u201d, for a\ndetailed description of attribute and additional docstrings.\n\nFor consistency, always use \"\"\"triple double quotes\"\"\" around\ndocstrings. Use r\"\"\"raw triple double quotes\"\"\" if you use any\nbackslashes in your docstrings.\n\nThere are two forms of docstrings: one-liners and multi-line\ndocstrings.",
+      "source_url": "https://peps.python.org/pep-0257/"
+    },
+    {
+      "pep": "257",
+      "title": "One-line Docstrings",
+      "section": "One-line Docstrings",
+      "text": "One-liners are for really obvious cases. They should really fit on\none line. For example:\n\nNotes:\n\nTriple quotes are used even though the string fits on one line.\nThis makes it easy to later expand it. The closing quotes are on the same line as the opening quotes. This\nlooks better for one-liners. There\u2019s no blank line either before or after the docstring. The docstring is a phrase ending in a period. It prescribes the\nfunction or method\u2019s effect as a command (\u201cDo this\u201d, \u201cReturn that\u201d),\nnot as a description; e.g. don\u2019t write \u201cReturns the pathname \u2026\u201d. The one-line docstring should NOT be a \u201csignature\u201d reiterating the\nfunction/method parameters (which can be obtained by introspection).\nDon\u2019t do: def function ( a , b ): \"\"\"function(a, b) -> list\"\"\" This type of docstring is only appropriate for C functions (such as\nbuilt-ins), where introspection is not possible. However, the\nnature of the return value cannot be determined by introspection,\nso it should be mentioned. The preferred form for such a docstring\nwould be something like: def function ( a , b ): \"\"\"Do X and return a list.\"\"\" (Of course \u201cDo X\u201d should be replaced by a useful description!)",
+      "source_url": "https://peps.python.org/pep-0257/"
+    },
+    {
+      "pep": "257",
+      "title": "Multi-line Docstrings",
+      "section": "Multi-line Docstrings",
+      "text": "Multi-line docstrings consist of a summary line just like a one-line\ndocstring, followed by a blank line, followed by a more elaborate\ndescription. The summary line may be used by automatic indexing\ntools; it is important that it fits on one line and is separated from\nthe rest of the docstring by a blank line. The summary line may be on\nthe same line as the opening quotes or on the next line. The entire\ndocstring is indented the same as the quotes at its first line (see\nexample below).\n\nInsert a blank line after all docstrings (one-line or multi-line) that\ndocument a class \u2013 generally speaking, the class\u2019s methods are\nseparated from each other by a single blank line, and the docstring\nneeds to be offset from the first method by a blank line.\n\nThe docstring of a script (a stand-alone program) should be usable as\nits \u201cusage\u201d message, printed when the script is invoked with incorrect\nor missing arguments (or perhaps with a \u201c-h\u201d option, for \u201chelp\u201d).\nSuch a docstring should document the script\u2019s function and command\nline syntax, environment variables, and files. Usage messages can be\nfairly elaborate (several screens full) and should be sufficient for a\nnew user to use the command properly, as well as a complete quick\nreference to all options and arguments for the sophisticated user.\n\nThe docstring for a module should generally list the classes,\nexceptions and functions (and any other objects) that are exported by\nthe module, with a one-line summary of each. (These summaries\ngenerally give less detail than the summary line in the object\u2019s\ndocstring.) The docstring for a package (i.e., the docstring of the\npackage\u2019s __init__.py module) should also list the modules and\nsubpackages exported by the package.\n\nThe docstring for a function or method should summarize its behavior\nand document its arguments, return value(s), side effects, exceptions\nraised, and restrictions on when it can be called (all if applicable).\nOptional arguments should be indicated. It should be documented\nwhether keyword arguments are part of the interface.\n\nThe docstring for a class should summarize its behavior and list the\npublic methods and instance variables. If the class is intended to be\nsubclassed, and has an additional interface for subclasses, this\ninterface should be listed separately (in the docstring). The class\nconstructor should be documented in the docstring for its __init__ method. Individual methods should be documented by their own\ndocstring.\n\nIf a class subclasses another class and its behavior is mostly\ninherited from that class, its docstring should mention this and\nsummarize the differences. Use the verb \u201coverride\u201d to indicate that a\nsubclass method replaces a superclass method and does not call the\nsuperclass method; use the verb \u201cextend\u201d to indicate that a subclass\nmethod calls the superclass method (in addition to its own behavior).\n\nDo not use the Emacs convention of mentioning the arguments of\nfunctions or methods in upper case in running text. Python is case\nsensitive and the argument names can be used for keyword arguments, so\nthe docstring should document the correct argument names. It is best\nto list each argument on a separate line. For example:\n\nUnless the entire docstring fits on a line, place the closing quotes\non a line by themselves. This way, Emacs\u2019 fill-paragraph command\ncan be used on it.",
+      "source_url": "https://peps.python.org/pep-0257/"
+    },
+    {
+      "pep": "257",
+      "title": "Handling Docstring Indentation",
+      "section": "Handling Docstring Indentation",
+      "text": "Docstring processing tools will strip a uniform amount of indentation\nfrom the second and further lines of the docstring, equal to the\nminimum indentation of all non-blank lines after the first line. Any\nindentation in the first line of the docstring (i.e., up to the first\nnewline) is insignificant and removed. Relative indentation of later\nlines in the docstring is retained. Blank lines should be removed\nfrom the beginning and end of the docstring.\n\nSince code is much more precise than words, here is an implementation\nof the algorithm:\n\nThe docstring in this example contains two newline characters and is\ntherefore 3 lines long. The first and last lines are blank:\n\nTo illustrate:\n\nOnce trimmed, these docstrings are equivalent:",
+      "source_url": "https://peps.python.org/pep-0257/"
+    },
+    {
+      "pep": "257",
+      "title": "Copyright",
+      "section": "Copyright",
+      "text": "This document has been placed in the public domain.",
+      "source_url": "https://peps.python.org/pep-0257/"
+    },
+    {
+      "pep": "257",
+      "title": "Acknowledgements",
+      "section": "Acknowledgements",
+      "text": "The \u201cSpecification\u201d text comes mostly verbatim from PEP 8 by Guido van Rossum.\n\nThis document borrows ideas from the archives of the Python Doc-SIG .\nThanks to all members past and present.",
+      "source_url": "https://peps.python.org/pep-0257/"
+    },
+    {
+      "pep": "257",
+      "title": "Contents",
+      "section": "Contents",
+      "text": "Abstract Rationale Specification What is a Docstring? One-line Docstrings Multi-line Docstrings Handling Docstring Indentation Copyright Acknowledgements",
+      "source_url": "https://peps.python.org/pep-0257/"
+    },
+    {
+      "pep": "484",
+      "title": "Abstract",
+      "section": "Abstract",
+      "text": "PEP 3107 introduced syntax for function annotations, but the semantics\nwere deliberately left undefined. There has now been enough 3rd party\nusage for static type analysis that the community would benefit from\na standard vocabulary and baseline tools within the standard library.\n\nThis PEP introduces a provisional module to provide these standard\ndefinitions and tools, along with some conventions for situations\nwhere annotations are not available.\n\nNote that this PEP still explicitly does NOT prevent other uses of\nannotations, nor does it require (or forbid) any particular processing\nof annotations, even when they conform to this specification. It\nsimply enables better coordination, as PEP 333 did for web frameworks.\n\nFor example, here is a simple function whose argument and return type\nare declared in the annotations:\n\nWhile these annotations are available at runtime through the usual __annotations__ attribute, no type checking happens at runtime .\nInstead, the proposal assumes the existence of a separate off-line\ntype checker which users can run over their source code voluntarily.\nEssentially, such a type checker acts as a very powerful linter.\n(While it would of course be possible for individual users to employ\na similar checker at run time for Design By Contract enforcement or\nJIT optimization, those tools are not yet as mature.)\n\nThe proposal is strongly inspired by mypy . For example, the\ntype \u201csequence of integers\u201d can be written as Sequence[int] . The\nsquare brackets mean that no new syntax needs to be added to the\nlanguage. The example here uses a custom type Sequence , imported\nfrom a pure-Python module typing . The Sequence[int] notation\nworks at runtime by implementing __getitem__() in the metaclass\n(but its significance is primarily to an offline type checker).\n\nThe type system supports unions, generic types, and a special type\nnamed Any which is consistent with (i.e. assignable to and from) all\ntypes. This latter feature is taken from the idea of gradual typing.\nGradual typing and the full type system are explained in PEP 483 .\n\nOther approaches from which we have borrowed or to which ours can be\ncompared and contrasted are described in PEP 482 .",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Rationale and Goals",
+      "section": "Rationale and Goals",
+      "text": "PEP 3107 added support for arbitrary annotations on parts of a\nfunction definition. Although no meaning was assigned to annotations\nthen, there has always been an implicit goal to use them for type\nhinting , which is listed as the first possible use case\nin said PEP.\n\nThis PEP aims to provide a standard syntax for type annotations,\nopening up Python code to easier static analysis and refactoring,\npotential runtime type checking, and (perhaps, in some contexts)\ncode generation utilizing type information.\n\nOf these goals, static analysis is the most important. This includes\nsupport for off-line type checkers such as mypy, as well as providing\na standard notation that can be used by IDEs for code completion and\nrefactoring.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Non-goals",
+      "section": "Non-goals",
+      "text": "While the proposed typing module will contain some building blocks for\nruntime type checking \u2013 in particular the get_type_hints() function \u2013 third party packages would have to be developed to\nimplement specific runtime type checking functionality, for example\nusing decorators or metaclasses. Using type hints for performance\noptimizations is left as an exercise for the reader.\n\nIt should also be emphasized that Python will remain a dynamically\ntyped language, and the authors have no desire to ever make type hints\nmandatory, even by convention.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "The meaning of annotations",
+      "section": "The meaning of annotations",
+      "text": "Any function without annotations should be treated as having the most\ngeneral type possible, or ignored, by any type checker. Functions\nwith the @no_type_check decorator should be treated as having\nno annotations.\n\nIt is recommended but not required that checked functions have\nannotations for all arguments and the return type. For a checked\nfunction, the default annotation for arguments and for the return type\nis Any . An exception is the first argument of instance and\nclass methods. If it is not annotated, then it is assumed to have the\ntype of the containing class for instance methods, and a type object\ntype corresponding to the containing class object for class methods.\nFor example, in class A the first argument of an instance method\nhas the implicit type A . In a class method, the precise type of\nthe first argument cannot be represented using the available type\nnotation.\n\n(Note that the return type of __init__ ought to be annotated with -> None . The reason for this is subtle. If __init__ assumed\na return annotation of -> None , would that mean that an\nargument-less, un-annotated __init__ method should still be\ntype-checked? Rather than leaving this ambiguous or introducing an\nexception to the exception, we simply say that __init__ ought to\nhave a return annotation; the default behavior is thus the same as for\nother methods.)\n\nA type checker is expected to check the body of a checked function for\nconsistency with the given annotations. The annotations may also be\nused to check correctness of calls appearing in other checked functions.\n\nType checkers are expected to attempt to infer as much information as\nnecessary. The minimum requirement is to handle the builtin\ndecorators @property , @staticmethod and @classmethod .",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Type Definition Syntax",
+      "section": "Type Definition Syntax",
+      "text": "The syntax leverages PEP 3107 -style annotations with a number of\nextensions described in sections below. In its basic form, type\nhinting is used by filling function annotation slots with classes:\n\nThis states that the expected type of the name argument is str . Analogically, the expected return type is str .\n\nExpressions whose type is a subtype of a specific argument type are\nalso accepted for that argument.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Acceptable type hints",
+      "section": "Acceptable type hints",
+      "text": "Type hints may be built-in classes (including those defined in\nstandard library or third-party extension modules), abstract base\nclasses, types available in the types module, and user-defined\nclasses (including those defined in the standard library or\nthird-party modules).\n\nWhile annotations are normally the best format for type hints,\nthere are times when it is more appropriate to represent them\nby a special comment, or in a separately distributed stub\nfile. (See below for examples.)\n\nAnnotations must be valid expressions that evaluate without raising\nexceptions at the time the function is defined (but see below for\nforward references).\n\nAnnotations should be kept simple or static analysis tools may not be\nable to interpret the values. For example, dynamically computed types\nare unlikely to be understood. (This is an\nintentionally somewhat vague requirement, specific inclusions and\nexclusions may be added to future versions of this PEP as warranted by\nthe discussion.)\n\nIn addition to the above, the following special constructs defined\nbelow may be used: None , Any , Union , Tuple , Callable , all ABCs and stand-ins for concrete classes exported\nfrom typing (e.g. Sequence and Dict ), type variables, and\ntype aliases.\n\nAll newly introduced names used to support features described in\nfollowing sections (such as Any and Union ) are available in\nthe typing module.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Using None",
+      "section": "Using None",
+      "text": "When used in a type hint, the expression None is considered\nequivalent to type(None) .",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Type aliases",
+      "section": "Type aliases",
+      "text": "Type aliases are defined by simple variable assignments:\n\nNote that we recommend capitalizing alias names, since they represent\nuser-defined types, which (like user-defined classes) are typically\nspelled that way.\n\nType aliases may be as complex as type hints in annotations \u2013\nanything that is acceptable as a type hint is acceptable in a type\nalias:\n\nThis is equivalent to:",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Callable",
+      "section": "Callable",
+      "text": "Frameworks expecting callback functions of specific signatures might be\ntype hinted using Callable[[Arg1Type, Arg2Type], ReturnType] .\nExamples:\n\nIt is possible to declare the return type of a callable without\nspecifying the call signature by substituting a literal ellipsis\n(three dots) for the list of arguments:\n\nNote that there are no square brackets around the ellipsis. The\narguments of the callback are completely unconstrained in this case\n(and keyword arguments are acceptable).\n\nSince using callbacks with keyword arguments is not perceived as a\ncommon use case, there is currently no support for specifying keyword\narguments with Callable . Similarly, there is no support for\nspecifying callback signatures with a variable number of arguments of a\nspecific type.\n\nBecause typing.Callable does double-duty as a replacement for collections.abc.Callable , isinstance(x, typing.Callable) is\nimplemented by deferring to isinstance(x, collections.abc.Callable) .\nHowever, isinstance(x, typing.Callable[...]) is not supported.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Generics",
+      "section": "Generics",
+      "text": "Since type information about objects kept in containers cannot be\nstatically inferred in a generic way, abstract base classes have been\nextended to support subscription to denote expected types for container\nelements. Example:\n\nGenerics can be parameterized by using a new factory available in typing called TypeVar . Example:\n\nIn this case the contract is that the returned value is consistent with\nthe elements held by the collection.\n\nA TypeVar() expression must always directly be assigned to a\nvariable (it should not be used as part of a larger expression). The\nargument to TypeVar() must be a string equal to the variable name\nto which it is assigned. Type variables must not be redefined.\n\nTypeVar supports constraining parametric types to a fixed set of possible\ntypes (note: those types cannot be parameterized by type variables). For\nexample, we can define a type variable that ranges over just str and bytes . By default, a type variable ranges over all possible types.\nExample of constraining a type variable:\n\nThe function concat can be called with either two str arguments\nor two bytes arguments, but not with a mix of str and bytes arguments.\n\nThere should be at least two constraints, if any; specifying a single\nconstraint is disallowed.\n\nSubtypes of types constrained by a type variable should be treated\nas their respective explicitly listed base types in the context of the\ntype variable. Consider this example:\n\nThe call is valid but the type variable AnyStr will be set to str and not MyStr . In effect, the inferred type of the return\nvalue assigned to x will also be str .\n\nAdditionally, Any is a valid value for every type variable.\nConsider the following:\n\nThis is equivalent to omitting the generic notation and just saying elements: List .",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "User-defined generic types",
+      "section": "User-defined generic types",
+      "text": "You can include a Generic base class to define a user-defined class\nas generic. Example:\n\nGeneric[T] as a base class defines that the class LoggedVar takes a single type parameter T . This also makes T valid as\na type within the class body.\n\nThe Generic base class uses a metaclass that defines __getitem__ so that LoggedVar[t] is valid as a type:\n\nA generic type can have any number of type variables, and type variables\nmay be constrained. This is valid:\n\nEach type variable argument to Generic must be distinct. This is\nthus invalid:\n\nThe Generic[T] base class is redundant in simple cases where you\nsubclass some other generic class and specify type variables for its\nparameters:\n\nThat class definition is equivalent to:\n\nYou can use multiple inheritance with Generic :\n\nSubclassing a generic class without specifying type parameters assumes Any for each position. In the following example, MyIterable is not generic but implicitly inherits from Iterable[Any] :\n\nGeneric metaclasses are not supported.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Scoping rules for type variables",
+      "section": "Scoping rules for type variables",
+      "text": "Type variables follow normal name resolution rules.\nHowever, there are some special cases in the static typechecking context:\n\nA type variable used in a generic function could be inferred to represent\ndifferent types in the same code block. Example: from typing import TypeVar , Generic T = TypeVar ( 'T' ) def fun_1 ( x : T ) -> T : ... # T here def fun_2 ( x : T ) -> T : ... # and here could be different fun_1 ( 1 ) # This is OK, T is inferred to be int fun_2 ( 'a' ) # This is also OK, now T is str A type variable used in a method of a generic class that coincides\nwith one of the variables that parameterize this class is always bound\nto that variable. Example: from typing import TypeVar , Generic T = TypeVar ( 'T' ) class MyClass ( Generic [ T ]): def meth_1 ( self , x : T ) -> T : ... # T here def meth_2 ( self , x : T ) -> T : ... # and here are always the same a = MyClass () # type: MyClass[int] a . meth_1 ( 1 ) # OK a . meth_2 ( 'a' ) # This is an error! A type variable used in a method that does not match any of the variables\nthat parameterize the class makes this method a generic function in that\nvariable: T = TypeVar ( 'T' ) S = TypeVar ( 'S' ) class Foo ( Generic [ T ]): def method ( self , x : T , y : S ) -> S : ... x = Foo () # type: Foo[int] y = x . method ( 0 , \"abc\" ) # inferred type of y is str Unbound type variables should not appear in the bodies of generic functions,\nor in the class bodies apart from method definitions: T = TypeVar ( 'T' ) S = TypeVar ( 'S' ) def a_fun ( x : T ) -> None : # this is OK y = [] # type: List[T] # but below is an error! y = [] # type: List[S] class Bar ( Generic [ T ]): # this is also an error an_attr = [] # type: List[S] def do_something ( x : S ) -> S : # this is OK though ... A generic class definition that appears inside a generic function\nshould not use type variables that parameterize the generic function: from typing import List def a_fun ( x : T ) -> None : # This is OK a_list = [] # type: List[T] ... # This is however illegal class MyGeneric ( Generic [ T ]): ... A generic class nested in another generic class cannot use same type\nvariables. The scope of the type variables of the outer class\ndoesn\u2019t cover the inner one: T = TypeVar ( 'T' ) S = TypeVar ( 'S' ) class Outer ( Generic [ T ]): class Bad ( Iterable [ T ]): # Error ... class AlsoBad : x = None # type: List[T] # Also an error class Inner ( Iterable [ S ]): # OK ... attr = None # type: Inner[T] # Also OK",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Instantiating generic classes and type erasure",
+      "section": "Instantiating generic classes and type erasure",
+      "text": "User-defined generic classes can be instantiated. Suppose we write\na Node class inheriting from Generic[T] :\n\nTo create Node instances you call Node() just as for a regular\nclass. At runtime the type (class) of the instance will be Node .\nBut what type does it have to the type checker? The answer depends on\nhow much information is available in the call. If the constructor\n( __init__ or __new__ ) uses T in its signature, and a\ncorresponding argument value is passed, the type of the corresponding\nargument(s) is substituted. Otherwise, Any is assumed. Example:\n\nIn case the inferred type uses [Any] but the intended type is more\nspecific, you can use a type comment (see below) to force the type of\nthe variable, e.g.:\n\nAlternatively, you can instantiate a specific concrete type, e.g.:\n\nNote that the runtime type (class) of p and q is still just Node \u2013 Node[int] and Node[str] are distinguishable class objects, but\nthe runtime class of the objects created by instantiating them doesn\u2019t\nrecord the distinction. This behavior is called \u201ctype erasure\u201d; it is\ncommon practice in languages with generics (e.g. Java, TypeScript).\n\nUsing generic classes (parameterized or not) to access attributes will result\nin type check failure. Outside the class definition body, a class attribute\ncannot be assigned, and can only be looked up by accessing it through a\nclass instance that does not have an instance attribute with the same name:\n\nGeneric versions of abstract collections like Mapping or Sequence and generic versions of built-in classes \u2013 List , Dict , Set ,\nand FrozenSet \u2013 cannot be instantiated. However, concrete user-defined\nsubclasses thereof and generic versions of concrete collections can be\ninstantiated:\n\nNote that one should not confuse static types and runtime classes.\nThe type is still erased in this case and the above expression is\njust a shorthand for:\n\nIt is not recommended to use the subscripted class (e.g. Node[int] )\ndirectly in an expression \u2013 using a type alias (e.g. IntNode = Node[int] )\ninstead is preferred. (First, creating the subscripted class,\ne.g. Node[int] , has a runtime cost. Second, using a type alias\nis more readable.)",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Arbitrary generic types as base classes",
+      "section": "Arbitrary generic types as base classes",
+      "text": "Generic[T] is only valid as a base class \u2013 it\u2019s not a proper type.\nHowever, user-defined generic types such as LinkedList[T] from the\nabove example and built-in generic types and ABCs such as List[T] and Iterable[T] are valid both as types and as base classes. For\nexample, we can define a subclass of Dict that specializes type\narguments:\n\nSymbolTable is a subclass of dict and a subtype of Dict[str, List[Node]] .\n\nIf a generic base class has a type variable as a type argument, this\nmakes the defined class generic. For example, we can define a generic LinkedList class that is iterable and a container:\n\nNow LinkedList[int] is a valid type. Note that we can use T multiple times in the base class list, as long as we don\u2019t use the\nsame type variable T multiple times within Generic[...] .\n\nAlso consider the following example:\n\nIn this case MyDict has a single parameter, T.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Abstract generic types",
+      "section": "Abstract generic types",
+      "text": "The metaclass used by Generic is a subclass of abc.ABCMeta .\nA generic class can be an ABC by including abstract methods\nor properties, and generic classes can also have ABCs as base\nclasses without a metaclass conflict.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Type variables with an upper bound",
+      "section": "Type variables with an upper bound",
+      "text": "A type variable may specify an upper bound using bound=<type> (note:\n<type> itself cannot be parameterized by type variables). This means that an\nactual type substituted (explicitly or implicitly) for the type variable must\nbe a subtype of the boundary type. Example:\n\nAn upper bound cannot be combined with type constraints (as in used AnyStr , see the example earlier); type constraints cause the\ninferred type to be _exactly_ one of the constraint types, while an\nupper bound just requires that the actual type is a subtype of the\nboundary type.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Covariance and contravariance",
+      "section": "Covariance and contravariance",
+      "text": "Consider a class Employee with a subclass Manager . Now\nsuppose we have a function with an argument annotated with List[Employee] . Should we be allowed to call this function with a\nvariable of type List[Manager] as its argument? Many people would\nanswer \u201cyes, of course\u201d without even considering the consequences.\nBut unless we know more about the function, a type checker should\nreject such a call: the function might append an Employee instance\nto the list, which would violate the variable\u2019s type in the caller.\n\nIt turns out such an argument acts contravariantly , whereas the\nintuitive answer (which is correct in case the function doesn\u2019t mutate\nits argument!) requires the argument to act covariantly . A longer\nintroduction to these concepts can be found on Wikipedia and in PEP 483 ; here we just show how to control\na type checker\u2019s behavior.\n\nBy default generic types are considered invariant in all type variables,\nwhich means that values for variables annotated with types like List[Employee] must exactly match the type annotation \u2013 no subclasses or\nsuperclasses of the type parameter (in this example Employee ) are\nallowed.\n\nTo facilitate the declaration of container types where covariant or\ncontravariant type checking is acceptable, type variables accept keyword\narguments covariant=True or contravariant=True . At most one of these\nmay be passed. Generic types defined with such variables are considered\ncovariant or contravariant in the corresponding variable. By convention,\nit is recommended to use names ending in _co for type variables\ndefined with covariant=True and names ending in _contra for that\ndefined with contravariant=True .\n\nA typical example involves defining an immutable (or read-only)\ncontainer class:\n\nThe read-only collection classes in typing are all declared\ncovariant in their type variable (e.g. Mapping and Sequence ). The\nmutable collection classes (e.g. MutableMapping and MutableSequence ) are declared invariant. The one example of\na contravariant type is the Generator type, which is contravariant\nin the send() argument type (see below).\n\nNote: Covariance or contravariance is not a property of a type variable,\nbut a property of a generic class defined using this variable.\nVariance is only applicable to generic types; generic functions\ndo not have this property. The latter should be defined using only\ntype variables without covariant or contravariant keyword arguments.\nFor example, the following example is\nfine:\n\nwhile the following is prohibited:",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "The numeric tower",
+      "section": "The numeric tower",
+      "text": "PEP 3141 defines Python\u2019s numeric tower, and the stdlib module numbers implements the corresponding ABCs ( Number , Complex , Real , Rational and Integral ). There are some\nissues with these ABCs, but the built-in concrete numeric classes complex , float and int are ubiquitous (especially the\nlatter two :-).\n\nRather than requiring that users write import numbers and then use numbers.Float etc., this PEP proposes a straightforward shortcut\nthat is almost as effective: when an argument is annotated as having\ntype float , an argument of type int is acceptable; similar,\nfor an argument annotated as having type complex , arguments of\ntype float or int are acceptable. This does not handle\nclasses implementing the corresponding ABCs or the fractions.Fraction class, but we believe those use cases are\nexceedingly rare.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Forward references",
+      "section": "Forward references",
+      "text": "When a type hint contains names that have not been defined yet, that\ndefinition may be expressed as a string literal, to be resolved later.\n\nA situation where this occurs commonly is the definition of a\ncontainer class, where the class being defined occurs in the signature\nof some of the methods. For example, the following code (the start of\na simple binary tree implementation) does not work:\n\nTo address this, we write:\n\nThe string literal should contain a valid Python expression (i.e., compile(lit, '', 'eval') should be a valid code object) and it\nshould evaluate without errors once the module has been fully loaded.\nThe local and global namespace in which it is evaluated should be the\nsame namespaces in which default arguments to the same function would\nbe evaluated.\n\nMoreover, the expression should be parseable as a valid type hint, i.e.,\nit is constrained by the rules from the section Acceptable type hints above.\n\nIt is allowable to use string literals as part of a type hint, for\nexample:\n\nA common use for forward references is when e.g. Django models are\nneeded in the signatures. Typically, each model is in a separate\nfile, and has methods taking arguments whose type involves other models.\nBecause of the way circular imports work in Python, it is often not\npossible to import all the needed models directly:\n\nAssuming main is imported first, this will fail with an ImportError at\nthe line from models.a import A in models/b.py, which is being\nimported from models/a.py before a has defined class A. The solution\nis to switch to module-only imports and reference the models by their\n_module_._class_ name:",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Union types",
+      "section": "Union types",
+      "text": "Since accepting a small, limited set of expected types for a single\nargument is common, there is a new special factory called Union .\nExample:\n\nA type factored by Union[T1, T2, ...] is a supertype\nof all types T1 , T2 , etc., so that a value that\nis a member of one of these types is acceptable for an argument\nannotated by Union[T1, T2, ...] .\n\nOne common case of union types are optional types. By default, None is an invalid value for any type, unless a default value of None has been provided in the function definition. Examples:\n\nAs a shorthand for Union[T1, None] you can write Optional[T1] ;\nfor example, the above is equivalent to:\n\nA past version of this PEP allowed type checkers to assume an optional\ntype when the default value is None , as in this code:\n\nThis would have been treated as equivalent to:\n\nThis is no longer the recommended behavior. Type checkers should move\ntowards requiring the optional type to be made explicit.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Support for singleton types in unions",
+      "section": "Support for singleton types in unions",
+      "text": "A singleton instance is frequently used to mark some special condition,\nin particular in situations where None is also a valid value\nfor a variable. Example:\n\nTo allow precise typing in such situations, the user should use\nthe Union type in conjunction with the enum.Enum class provided\nby the standard library, so that type errors can be caught statically:\n\nSince the subclasses of Enum cannot be further subclassed,\nthe type of variable x can be statically inferred in all branches\nof the above example. The same approach is applicable if more than one\nsingleton object is needed: one can use an enumeration that has more than\none value:",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "The Any type",
+      "section": "The Any type",
+      "text": "A special kind of type is Any . Every type is consistent with Any . It can be considered a type that has all values and all methods.\nNote that Any and builtin type object are completely different.\n\nWhen the type of a value is object , the type checker will reject\nalmost all operations on it, and assigning it to a variable (or using\nit as a return value) of a more specialized type is a type error. On\nthe other hand, when a value has type Any , the type checker will\nallow all operations on it, and a value of type Any can be assigned\nto a variable (or used as a return value) of a more constrained type.\n\nA function parameter without an annotation is assumed to be annotated with Any . If a generic type is used without specifying type parameters,\nthey are assumed to be Any :\n\nThis rule also applies to Tuple , in annotation context it is equivalent\nto Tuple[Any, ...] and, in turn, to tuple . As well, a bare Callable in an annotation is equivalent to Callable[..., Any] and,\nin turn, to collections.abc.Callable :",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "The NoReturn type",
+      "section": "The NoReturn type",
+      "text": "The typing module provides a special type NoReturn to annotate functions\nthat never return normally. For example, a function that unconditionally\nraises an exception:\n\nThe NoReturn annotation is used for functions such as sys.exit .\nStatic type checkers will ensure that functions annotated as returning NoReturn truly never return, either implicitly or explicitly:\n\nThe checkers will also recognize that the code after calls to such functions\nis unreachable and will behave accordingly:\n\nThe NoReturn type is only valid as a return annotation of functions,\nand considered an error if it appears in other positions:",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "The type of class objects",
+      "section": "The type of class objects",
+      "text": "Sometimes you want to talk about class objects, in particular class\nobjects that inherit from a given class. This can be spelled as Type[C] where C is a class. To clarify: while C (when\nused as an annotation) refers to instances of class C , Type[C] refers to subclasses of C . (This is a similar distinction as\nbetween object and type .)\n\nFor example, suppose we have the following classes:\n\nAnd suppose we have a function that creates an instance of one of\nthese classes if you pass it a class object:\n\nWithout Type[] the best we could do to annotate new_user() would be:\n\nHowever using Type[] and a type variable with an upper bound we\ncan do much better:\n\nNow when we call new_user() with a specific subclass of User a\ntype checker will infer the correct type of the result:\n\nThe value corresponding to Type[C] must be an actual class object\nthat\u2019s a subtype of C , not a special form. In other words, in the\nabove example calling e.g. new_user(Union[BasicUser, ProUser]) is\nrejected by the type checker (in addition to failing at runtime\nbecause you can\u2019t instantiate a union).\n\nNote that it is legal to use a union of classes as the parameter for Type[] , as in:\n\nHowever the actual argument passed in at runtime must still be a\nconcrete class object, e.g. in the above example:\n\nType[Any] is also supported (see below for its meaning).\n\nType[T] where T is a type variable is allowed when annotating the\nfirst argument of a class method (see the relevant section).\n\nAny other special constructs like Tuple or Callable are not allowed\nas an argument to Type .\n\nThere are some concerns with this feature: for example when new_user() calls user_class() this implies that all subclasses\nof User must support this in their constructor signature. However\nthis is not unique to Type[] : class methods have similar concerns.\nA type checker ought to flag violations of such assumptions, but by\ndefault constructor calls that match the constructor signature in the\nindicated base class ( User in the example above) should be\nallowed. A program containing a complex or extensible class hierarchy\nmight also handle this by using a factory class method. A future\nrevision of this PEP may introduce better ways of dealing with these\nconcerns.\n\nWhen Type is parameterized it requires exactly one parameter.\nPlain Type without brackets is equivalent to Type[Any] and\nthis in turn is equivalent to type (the root of Python\u2019s metaclass\nhierarchy). This equivalence also motivates the name, Type , as\nopposed to alternatives like Class or SubType , which were\nproposed while this feature was under discussion; this is similar to\nthe relationship between e.g. List and list .\n\nRegarding the behavior of Type[Any] (or Type or type ),\naccessing attributes of a variable with this type only provides\nattributes and methods defined by type (for example, __repr__() and __mro__ ). Such a variable can be called with\narbitrary arguments, and the return type is Any .\n\nType is covariant in its parameter, because Type[Derived] is a\nsubtype of Type[Base] :",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Annotating instance and class methods",
+      "section": "Annotating instance and class methods",
+      "text": "In most cases the first argument of class and instance methods\ndoes not need to be annotated, and it is assumed to have the\ntype of the containing class for instance methods, and a type object\ntype corresponding to the containing class object for class methods.\nIn addition, the first argument in an instance method can be annotated\nwith a type variable. In this case the return type may use the same\ntype variable, thus making that method a generic function. For example:\n\nThe same applies to class methods using Type[] in an annotation\nof the first argument:\n\nNote that some type checkers may apply restrictions on this use, such as\nrequiring an appropriate upper bound for the type variable used\n(see examples).",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Version and platform checking",
+      "section": "Version and platform checking",
+      "text": "Type checkers are expected to understand simple version and platform\nchecks, e.g.:\n\nDon\u2019t expect a checker to understand obfuscations like \"\".join(reversed(sys.platform)) == \"xunil\" .",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Runtime or type checking?",
+      "section": "Runtime or type checking?",
+      "text": "Sometimes there\u2019s code that must be seen by a type checker (or other\nstatic analysis tools) but should not be executed. For such\nsituations the typing module defines a constant, TYPE_CHECKING , that is considered True during type checking\n(or other static analysis) but False at runtime. Example:\n\n(Note that the type annotation must be enclosed in quotes, making it a\n\u201cforward reference\u201d, to hide the expensive_mod reference from the\ninterpreter runtime. In the # type comment no quotes are needed.)\n\nThis approach may also be useful to handle import cycles.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Arbitrary argument lists and default argument values",
+      "section": "Arbitrary argument lists and default argument values",
+      "text": "Arbitrary argument lists can as well be type annotated,\nso that the definition:\n\nis acceptable and it means that, e.g., all of the following\nrepresent function calls with valid types of arguments:\n\nIn the body of function foo , the type of variable args is\ndeduced as Tuple[str, ...] and the type of variable kwds is Dict[str, int] .\n\nIn stubs it may be useful to declare an argument as having a default\nwithout specifying the actual default value. For example:\n\nWhat should the default value look like? Any of the options \"\" , b\"\" or None fails to satisfy the type constraint.\n\nIn such cases the default value may be specified as a literal\nellipsis, i.e. the above example is literally what you would write.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Positional-only arguments",
+      "section": "Positional-only arguments",
+      "text": "Some functions are designed to take their arguments only positionally,\nand expect their callers never to use the argument\u2019s name to provide\nthat argument by keyword. All arguments with names beginning with __ are assumed to be positional-only, except if their names also\nend with __ :",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Annotating generator functions and coroutines",
+      "section": "Annotating generator functions and coroutines",
+      "text": "The return type of generator functions can be annotated by\nthe generic type Generator[yield_type, send_type, return_type] provided by typing.py module:\n\nCoroutines introduced in PEP 492 are annotated with the same syntax as\nordinary functions. However, the return type annotation corresponds to the\ntype of await expression, not to the coroutine type:\n\nThe typing.py module provides a generic version of ABC collections.abc.Coroutine to specify awaitables that also support send() and throw() methods. The variance and order of type variables\ncorrespond to those of Generator , namely Coroutine[T_co, T_contra, V_co] ,\nfor example:\n\nThe module also provides generic ABCs Awaitable , AsyncIterable , and AsyncIterator for situations where more precise\ntypes cannot be specified:",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Compatibility with other uses of function annotations",
+      "section": "Compatibility with other uses of function annotations",
+      "text": "A number of existing or potential use cases for function annotations\nexist, which are incompatible with type hinting. These may confuse\na static type checker. However, since type hinting annotations have no\nruntime behavior (other than evaluation of the annotation expression and\nstoring annotations in the __annotations__ attribute of the function\nobject), this does not make the program incorrect \u2013 it just may cause\na type checker to emit spurious warnings or errors.\n\nTo mark portions of the program that should not be covered by type\nhinting, you can use one or more of the following:\n\na # type: ignore comment; a @no_type_check decorator on a class or function; a custom class or function decorator marked with @no_type_check_decorator .\n\nFor more details see later sections.\n\nIn order for maximal compatibility with offline type checking it may\neventually be a good idea to change interfaces that rely on annotations\nto switch to a different mechanism, for example a decorator. In Python\n3.5 there is no pressure to do this, however. See also the longer\ndiscussion under Rejected alternatives below.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Type comments",
+      "section": "Type comments",
+      "text": "No first-class syntax support for explicitly marking variables as being\nof a specific type is added by this PEP. To help with type inference in\ncomplex cases, a comment of the following format may be used:\n\nType comments should be put on the last line of the statement that\ncontains the variable definition. They can also be placed on with statements and for statements, right after the colon.\n\nExamples of type comments on with and for statements:\n\nIn stubs it may be useful to declare the existence of a variable\nwithout giving it an initial value. This can be done using PEP 526 variable annotation syntax:\n\nThe above syntax is acceptable in stubs for all versions of Python.\nHowever, in non-stub code for versions of Python 3.5 and earlier\nthere is a special case:\n\nType checkers should not complain about this (despite the value None not matching the given type), nor should they change the\ninferred type to Optional[...] (despite the rule that does this\nfor annotated arguments with a default value of None ). The\nassumption here is that other code will ensure that the variable is\ngiven a value of the proper type, and all uses can assume that the\nvariable has the given type.\n\nThe # type: ignore comment should be put on the line that the\nerror refers to:\n\nA # type: ignore comment on a line by itself at the top of a file,\nbefore any docstrings, imports, or other executable code, silences all\nerrors in the file. Blank lines and other comments, such as shebang\nlines and coding cookies, may precede the # type: ignore comment.\n\nIn some cases, linting tools or other comments may be needed on the same\nline as a type comment. In these cases, the type comment should be before\nother comments and linting markers:\n\n# type: ignore # <comment or other marker>\n\nIf type hinting proves useful in general, a syntax for typing variables\nmay be provided in a future Python version. ( UPDATE : This syntax\nwas added in Python 3.6 through PEP 526 .)",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Casts",
+      "section": "Casts",
+      "text": "Occasionally the type checker may need a different kind of hint: the\nprogrammer may know that an expression is of a more constrained type\nthan a type checker may be able to infer. For example:\n\nSome type checkers may not be able to infer that the type of a[index] is str and only infer object or Any , but we\nknow that (if the code gets to that point) it must be a string. The cast(t, x) call tells the type checker that we are confident that\nthe type of x is t . At runtime a cast always returns the\nexpression unchanged \u2013 it does not check the type, and it does not\nconvert or coerce the value.\n\nCasts differ from type comments (see the previous section). When using\na type comment, the type checker should still verify that the inferred\ntype is consistent with the stated type. When using a cast, the type\nchecker should blindly believe the programmer. Also, casts can be used\nin expressions, while type comments only apply to assignments.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "NewType helper function",
+      "section": "NewType helper function",
+      "text": "There are also situations where a programmer might want to avoid logical\nerrors by creating simple classes. For example:\n\nHowever, this approach introduces a runtime overhead. To avoid this, typing.py provides a helper function NewType that creates\nsimple unique types with almost zero runtime overhead. For a static type\nchecker Derived = NewType('Derived', Base) is roughly equivalent\nto a definition:\n\nWhile at runtime, NewType('Derived', Base) returns a dummy function\nthat simply returns its argument. Type checkers require explicit casts\nfrom int where UserId is expected, while implicitly casting\nfrom UserId where int is expected. Examples:\n\nNewType accepts exactly two arguments: a name for the new unique type,\nand a base class. The latter should be a proper class (i.e.,\nnot a type construct like Union , etc.), or another unique type created\nby calling NewType . The function returned by NewType accepts only one argument; this is equivalent to supporting only one\nconstructor accepting an instance of the base class (see above). Example:\n\nBoth isinstance and issubclass , as well as subclassing will fail\nfor NewType('Derived', Base) since function objects don\u2019t support\nthese operations.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Stub Files",
+      "section": "Stub Files",
+      "text": "Stub files are files containing type hints that are only for use by\nthe type checker, not at runtime. There are several use cases for\nstub files:\n\nExtension modules Third-party modules whose authors have not yet added type hints Standard library modules for which type hints have not yet been\nwritten Modules that must be compatible with Python 2 and 3 Modules that use annotations for other purposes\n\nStub files have the same syntax as regular Python modules. There is one\nfeature of the typing module that is different in stub files:\nthe @overload decorator described below.\n\nThe type checker should only check function signatures in stub files;\nIt is recommended that function bodies in stub files just be a single\nellipsis ( ... ).\n\nThe type checker should have a configurable search path for stub files.\nIf a stub file is found the type checker should not read the\ncorresponding \u201creal\u201d module.\n\nWhile stub files are syntactically valid Python modules, they use the .pyi extension to make it possible to maintain stub files in the\nsame directory as the corresponding real module. This also reinforces\nthe notion that no runtime behavior should be expected of stub files.\n\nAdditional notes on stub files:\n\nModules and variables imported into the stub are not considered\nexported from the stub unless the import uses the import ... as ... form or the equivalent from ... import ... as ... form.\n( UPDATE: To clarify, the intention here is that only names\nimported using the form X as X will be exported, i.e. the name\nbefore and after as must be the same.) However, as an exception to the previous bullet, all objects\nimported into a stub using from ... import * are considered\nexported. (This makes it easier to re-export all objects from a\ngiven module that may vary by Python version.) Just like in normal Python files , submodules\nautomatically become exported attributes of their parent module\nwhen imported. For example, if the spam package has the\nfollowing directory structure: spam / __init__ . pyi ham . pyi where __init__.pyi contains a line such as from . import ham or from .ham import Ham , then ham is an exported attribute\nof spam . Stub files may be incomplete. To make type checkers aware of this, the file\ncan contain the following code: def __getattr__ ( name ) -> Any : ... Any identifier not defined in the stub is therefore assumed to be of type Any .",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Function/method overloading",
+      "section": "Function/method overloading",
+      "text": "The @overload decorator allows describing functions and methods\nthat support multiple different combinations of argument types. This\npattern is used frequently in builtin modules and types. For example,\nthe __getitem__() method of the bytes type can be described as\nfollows:\n\nThis description is more precise than would be possible using unions\n(which cannot express the relationship between the argument and return\ntypes):\n\nAnother example where @overload comes in handy is the type of the\nbuiltin map() function, which takes a different number of\narguments depending on the type of the callable:\n\nNote that we could also easily add items to support map(None, ...) :\n\nUses of the @overload decorator as shown above are suitable for\nstub files. In regular modules, a series of @overload -decorated\ndefinitions must be followed by exactly one\nnon- @overload -decorated definition (for the same function/method).\nThe @overload -decorated definitions are for the benefit of the\ntype checker only, since they will be overwritten by the\nnon- @overload -decorated definition, while the latter is used at\nruntime but should be ignored by a type checker. At runtime, calling\na @overload -decorated function directly will raise NotImplementedError . Here\u2019s an example of a non-stub overload\nthat can\u2019t easily be expressed using a union or a type variable:\n\nNOTE: While it would be possible to provide a multiple dispatch\nimplementation using this syntax, its implementation would require\nusing sys._getframe() , which is frowned upon. Also, designing and\nimplementing an efficient multiple dispatch mechanism is hard, which\nis why previous attempts were abandoned in favor of functools.singledispatch() . (See PEP 443 , especially its section\n\u201cAlternative approaches\u201d.) In the future we may come up with a\nsatisfactory multiple dispatch design, but we don\u2019t want such a design\nto be constrained by the overloading syntax defined for type hints in\nstub files. It is also possible that both features will develop\nindependent from each other (since overloading in the type checker\nhas different use cases and requirements than multiple dispatch\nat runtime \u2013 e.g. the latter is unlikely to support generic types).\n\nA constrained TypeVar type can often be used instead of using the @overload decorator. For example, the definitions of concat1 and concat2 in this stub file are equivalent:\n\nSome functions, such as map or bytes.__getitem__ above, can\u2019t\nbe represented precisely using type variables. However, unlike @overload , type variables can also be used outside stub files. We\nrecommend that @overload is only used in cases where a type\nvariable is not sufficient, due to its special stub-only status.\n\nAnother important difference between type variables such as AnyStr and using @overload is that the prior can also be used to define\nconstraints for generic class type parameters. For example, the type\nparameter of the generic class typing.IO is constrained (only IO[str] , IO[bytes] and IO[Any] are valid):",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Storing and distributing stub files",
+      "section": "Storing and distributing stub files",
+      "text": "The easiest form of stub file storage and distribution is to put them\nalongside Python modules in the same directory. This makes them easy to\nfind by both programmers and the tools. However, since package\nmaintainers are free not to add type hinting to their packages,\nthird-party stubs installable by pip from PyPI are also supported.\nIn this case we have to consider three issues: naming, versioning,\ninstallation path.\n\nThis PEP does not provide a recommendation on a naming scheme that\nshould be used for third-party stub file packages. Discoverability will\nhopefully be based on package popularity, like with Django packages for\nexample.\n\nThird-party stubs have to be versioned using the lowest version of the\nsource package that is compatible. Example: FooPackage has versions\n1.0, 1.1, 1.2, 1.3, 2.0, 2.1, 2.2. There are API changes in versions\n1.1, 2.0 and 2.2. The stub file package maintainer is free to release\nstubs for all versions but at least 1.0, 1.1, 2.0 and 2.2 are needed\nto enable the end user type check all versions. This is because the\nuser knows that the closest lower or equal version of stubs is\ncompatible. In the provided example, for FooPackage 1.3 the user would\nchoose stubs version 1.1.\n\nNote that if the user decides to use the \u201clatest\u201d available source\npackage, using the \u201clatest\u201d stub files should generally also work if\nthey\u2019re updated often.\n\nThird-party stub packages can use any location for stub storage. Type\ncheckers should search for them using PYTHONPATH. A default fallback\ndirectory that is always checked is shared/typehints/pythonX.Y/ (for\nsome PythonX.Y as determined by the type checker, not just the installed\nversion). Since there can only be one package installed for a given Python\nversion per environment, no additional versioning is performed under that\ndirectory (just like bare directory installs by pip in site-packages).\nStub file package authors might use the following snippet in setup.py :\n\n( UPDATE: As of June 2018 the recommended way to distribute type\nhints for third-party packages has changed \u2013 in addition to typeshed\n(see the next section) there is now a standard for distributing type\nhints, PEP 561 . It supports separately installable packages containing\nstubs, stub files included in the same distribution as the executable\ncode of a package, and inline type hints, the latter two options\nenabled by including a file named py.typed in the package.)",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "The Typeshed Repo",
+      "section": "The Typeshed Repo",
+      "text": "There is a shared repository where useful stubs are being\ncollected. Policies regarding the stubs collected here will be\ndecided separately and reported in the repo\u2019s documentation.\nNote that stubs for a given package will not be included here\nif the package owners have specifically requested that they be omitted.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Exceptions",
+      "section": "Exceptions",
+      "text": "No syntax for listing explicitly raised exceptions is proposed.\nCurrently the only known use case for this feature is documentational,\nin which case the recommendation is to put this information in a\ndocstring.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "The typing Module",
+      "section": "The typing Module",
+      "text": "To open the usage of static type checking to Python 3.5 as well as older\nversions, a uniform namespace is required. For this purpose, a new\nmodule in the standard library is introduced called typing .\n\nIt defines the fundamental building blocks for constructing types\n(e.g. Any ), types representing generic variants of builtin\ncollections (e.g. List ), types representing generic\ncollection ABCs (e.g. Sequence ), and a small collection of\nconvenience definitions.\n\nNote that special type constructs, such as Any , Union ,\nand type variables defined using TypeVar are only supported\nin the type annotation context, and Generic may only be used\nas a base class. All of these (except for unparameterized generics)\nwill raise TypeError if appear in isinstance or issubclass .\n\nFundamental building blocks:\n\nAny, used as def get(key: str) -> Any: ... Union, used as Union[Type1, Type2, Type3] Callable, used as Callable[[Arg1Type, Arg2Type], ReturnType] Tuple, used by listing the element types, for example Tuple[int, int, str] .\nThe empty tuple can be typed as Tuple[()] .\nArbitrary-length homogeneous tuples can be expressed\nusing one type and ellipsis, for example Tuple[int, ...] .\n(The ... here are part of the syntax, a literal ellipsis.) TypeVar, used as X = TypeVar('X', Type1, Type2, Type3) or simply Y = TypeVar('Y') (see above for more details) Generic, used to create user-defined generic classes Type, used to annotate class objects\n\nGeneric variants of builtin collections:\n\nDict, used as Dict[key_type, value_type] DefaultDict, used as DefaultDict[key_type, value_type] ,\na generic variant of collections.defaultdict List, used as List[element_type] Set, used as Set[element_type] . See remark for AbstractSet below. FrozenSet, used as FrozenSet[element_type]\n\nNote: Dict , DefaultDict , List , Set and FrozenSet are mainly useful for annotating return values.\nFor arguments, prefer the abstract collection types defined below,\ne.g. Mapping , Sequence or AbstractSet .\n\nGeneric variants of container ABCs (and a few non-containers):\n\nAwaitable AsyncIterable AsyncIterator ByteString Callable (see above, listed here for completeness) Collection Container ContextManager Coroutine Generator, used as Generator[yield_type, send_type, return_type] . This represents the return value of generator\nfunctions. It is a subtype of Iterable and it has additional\ntype variables for the type accepted by the send() method (it\nis contravariant in this variable \u2013 a generator that accepts sending it Employee instance is valid in a context where a generator is required\nthat accepts sending it Manager instances) and the return type of the\ngenerator. Hashable (not generic, but present for completeness) ItemsView Iterable Iterator KeysView Mapping MappingView MutableMapping MutableSequence MutableSet Sequence Set, renamed to AbstractSet . This name change was required\nbecause Set in the typing module means set() with\ngenerics. Sized (not generic, but present for completeness) ValuesView\n\nA few one-off types are defined that test for single special methods\n(similar to Hashable or Sized ):\n\nReversible, to test for __reversed__ SupportsAbs, to test for __abs__ SupportsComplex, to test for __complex__ SupportsFloat, to test for __float__ SupportsInt, to test for __int__ SupportsRound, to test for __round__ SupportsBytes, to test for __bytes__\n\nConvenience definitions:\n\nOptional, defined by Optional[t] == Union[t, None] Text, a simple alias for str in Python 3, for unicode in Python 2 AnyStr, defined as TypeVar('AnyStr', Text, bytes) NamedTuple, used as NamedTuple(type_name, [(field_name, field_type), ...]) and equivalent to collections.namedtuple(type_name, [field_name, ...]) .\nThis is useful to declare the types of the fields of a named tuple\ntype. NewType, used to create unique types with little runtime overhead UserId = NewType('UserId', int) cast(), described earlier @no_type_check, a decorator to disable type checking per class or\nfunction (see below) @no_type_check_decorator, a decorator to create your own decorators\nwith the same meaning as @no_type_check (see below) @type_check_only, a decorator only available during type checking\nfor use in stub files (see above); marks a class or function as\nunavailable during runtime @overload, described earlier get_type_hints(), a utility function to retrieve the type hints from a\nfunction or method. Given a function or method object, it returns\na dict with the same format as __annotations__ , but evaluating\nforward references (which are given as string literals) as expressions\nin the context of the original function or method definition. TYPE_CHECKING, False at runtime but True to type checkers\n\nI/O related types:\n\nIO (generic over AnyStr ) BinaryIO (a simple subtype of IO[bytes] ) TextIO (a simple subtype of IO[str] )\n\nTypes related to regular expressions and the re module:\n\nMatch and Pattern, types of re.match() and re.compile() results (generic over AnyStr )",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Suggested syntax for Python 2.7 and straddling code",
+      "section": "Suggested syntax for Python 2.7 and straddling code",
+      "text": "Some tools may want to support type annotations in code that must be\ncompatible with Python 2.7. For this purpose this PEP has a suggested\n(but not mandatory) extension where function annotations are placed in\na # type: comment. Such a comment must be placed immediately\nfollowing the function header (before the docstring). An example: the\nfollowing Python 3 code:\n\nis equivalent to the following:\n\nNote that for methods, no type is needed for self .\n\nFor an argument-less method it would look like this:\n\nSometimes you want to specify the return type for a function or method\nwithout (yet) specifying the argument types. To support this\nexplicitly, the argument list may be replaced with an ellipsis.\nExample:\n\nSometimes you have a long list of parameters and specifying their\ntypes in a single # type: comment would be awkward. To this end\nyou may list the arguments one per line and add a # type: comment\nper line after an argument\u2019s associated comma, if any.\nTo specify the return type use the ellipsis syntax. Specifying the return\ntype is not mandatory and not every argument needs to be given a type.\nA line with a # type: comment should contain exactly one argument.\nThe type comment for the last argument (if any) should precede the close\nparenthesis. Example:\n\nNotes:\n\nTools that support this syntax should support it regardless of the\nPython version being checked. This is necessary in order to support\ncode that straddles Python 2 and Python 3. It is not allowed for an argument or return value to have both\na type annotation and a type comment. When using the short form (e.g. # type: (str, int) -> None )\nevery argument must be accounted for, except the first argument of\ninstance and class methods (those are usually omitted, but it\u2019s\nallowed to include them). The return type is mandatory for the short form. If in Python 3 you\nwould omit some argument or the return type, the Python 2 notation\nshould use Any . When using the short form, for *args and **kwds , put 1 or 2\nstars in front of the corresponding type annotation. (As with\nPython 3 annotations, the annotation here denotes the type of the\nindividual argument values, not of the tuple/dict that you receive\nas the special argument value args or kwds .) Like other type comments, any names used in the annotations must be\nimported or defined by the module containing the annotation. When using the short form, the entire annotation must be one line. The short form may also occur on the same line as the close\nparenthesis, e.g.: def add ( a , b ): # type: (int, int) -> int return a + b Misplaced type comments will be flagged as errors by a type checker.\nIf necessary, such comments could be commented twice. For example: def f (): '''Docstring''' # type: () -> None # Error! def g (): '''Docstring''' # # type: () -> None # This is OK\n\nWhen checking Python 2.7 code, type checkers should treat the int and long types as equivalent. For parameters typed as Text , arguments of\ntype str as well as unicode should be acceptable.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Rejected Alternatives",
+      "section": "Rejected Alternatives",
+      "text": "During discussion of earlier drafts of this PEP, various objections\nwere raised and alternatives were proposed. We discuss some of these\nhere and explain why we reject them.\n\nSeveral main objections were raised.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Which brackets for generic type parameters?",
+      "section": "Which brackets for generic type parameters?",
+      "text": "Most people are familiar with the use of angular brackets\n(e.g. List<int> ) in languages like C++, Java, C# and Swift to\nexpress the parameterization of generic types. The problem with these\nis that they are really hard to parse, especially for a simple-minded\nparser like Python. In most languages the ambiguities are usually\ndealt with by only allowing angular brackets in specific syntactic\npositions, where general expressions aren\u2019t allowed. (And also by\nusing very powerful parsing techniques that can backtrack over an\narbitrary section of code.)\n\nBut in Python, we\u2019d like type expressions to be (syntactically) the\nsame as other expressions, so that we can use e.g. variable assignment\nto create type aliases. Consider this simple type expression:\n\nFrom the Python parser\u2019s perspective, the expression begins with the\nsame four tokens (NAME, LESS, NAME, GREATER) as a chained comparison:\n\nWe can even make up an example that could be parsed both ways:\n\nAssuming we had angular brackets in the language, this could be\ninterpreted as either of the following two:\n\nIt would surely be possible to come up with a rule to disambiguate\nsuch cases, but to most users the rules would feel arbitrary and\ncomplex. It would also require us to dramatically change the CPython\nparser (and every other parser for Python). It should be noted that\nPython\u2019s current parser is intentionally \u201cdumb\u201d \u2013 a simple grammar is\neasier for users to reason about.\n\nFor all these reasons, square brackets (e.g. List[int] ) are (and\nhave long been) the preferred syntax for generic type parameters.\nThey can be implemented by defining the __getitem__() method on\nthe metaclass, and no new syntax is required at all. This option\nworks in all recent versions of Python (starting with Python 2.2).\nPython is not alone in this syntactic choice \u2013 generic classes in\nScala also use square brackets.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "What about existing uses of annotations?",
+      "section": "What about existing uses of annotations?",
+      "text": "One line of argument points out that PEP 3107 explicitly supports\nthe use of arbitrary expressions in function annotations. The new\nproposal is then considered incompatible with the specification of PEP\n3107.\n\nOur response to this is that, first of all, the current proposal does\nnot introduce any direct incompatibilities, so programs using\nannotations in Python 3.4 will still work correctly and without\nprejudice in Python 3.5.\n\nWe do hope that type hints will eventually become the sole use for\nannotations, but this will require additional discussion and a\ndeprecation period after the initial roll-out of the typing module\nwith Python 3.5. The current PEP will have provisional status (see PEP 411 ) until Python 3.6 is released. The fastest conceivable scheme\nwould introduce silent deprecation of non-type-hint annotations in\n3.6, full deprecation in 3.7, and declare type hints as the only\nallowed use of annotations in Python 3.8. This should give authors of\npackages that use annotations plenty of time to devise another\napproach, even if type hints become an overnight success.\n\n( UPDATE: As of fall 2017, the timeline for the end of provisional\nstatus for this PEP and for the typing.py module has changed, and\nso has the deprecation schedule for other uses of annotations. For\nthe updated schedule see PEP 563 .)\n\nAnother possible outcome would be that type hints will eventually\nbecome the default meaning for annotations, but that there will always\nremain an option to disable them. For this purpose the current\nproposal defines a decorator @no_type_check which disables the\ndefault interpretation of annotations as type hints in a given class\nor function. It also defines a meta-decorator @no_type_check_decorator which can be used to decorate a decorator\n(!), causing annotations in any function or class decorated with the\nlatter to be ignored by the type checker.\n\nThere are also # type: ignore comments, and static checkers should\nsupport configuration options to disable type checking in selected\npackages.\n\nDespite all these options, proposals have been circulated to allow\ntype hints and other forms of annotations to coexist for individual\narguments. One proposal suggests that if an annotation for a given\nargument is a dictionary literal, each key represents a different form\nof annotation, and the key 'type' would be use for type hints.\nThe problem with this idea and its variants is that the notation\nbecomes very \u201cnoisy\u201d and hard to read. Also, in most cases where\nexisting libraries use annotations, there would be little need to\ncombine them with type hints. So the simpler approach of selectively\ndisabling type hints appears sufficient.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "The problem of forward declarations",
+      "section": "The problem of forward declarations",
+      "text": "The current proposal is admittedly sub-optimal when type hints must\ncontain forward references. Python requires all names to be defined\nby the time they are used. Apart from circular imports this is rarely\na problem: \u201cuse\u201d here means \u201clook up at runtime\u201d, and with most\n\u201cforward\u201d references there is no problem in ensuring that a name is\ndefined before the function using it is called.\n\nThe problem with type hints is that annotations (per PEP 3107 , and\nsimilar to default values) are evaluated at the time a function is\ndefined, and thus any names used in an annotation must be already\ndefined when the function is being defined. A common scenario is a\nclass definition whose methods need to reference the class itself in\ntheir annotations. (More general, it can also occur with mutually\nrecursive classes.) This is natural for container types, for\nexample:\n\nAs written this will not work, because of the peculiarity in Python\nthat class names become defined once the entire body of the class has\nbeen executed. Our solution, which isn\u2019t particularly elegant, but\ngets the job done, is to allow using string literals in annotations.\nMost of the time you won\u2019t have to use this though \u2013 most uses of\ntype hints are expected to reference builtin types or types defined in\nother modules.\n\nA counterproposal would change the semantics of type hints so they\naren\u2019t evaluated at runtime at all (after all, type checking happens\noff-line, so why would type hints need to be evaluated at runtime at\nall). This of course would run afoul of backwards compatibility,\nsince the Python interpreter doesn\u2019t actually know whether a\nparticular annotation is meant to be a type hint or something else.\n\nA compromise is possible where a __future__ import could enable\nturning all annotations in a given module into string literals, as\nfollows:\n\nSuch a __future__ import statement may be proposed in a separate\nPEP.\n\n( UPDATE: That __future__ import statement and its consequences\nare discussed in PEP 563 .)",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "The double colon",
+      "section": "The double colon",
+      "text": "A few creative souls have tried to invent solutions for this problem.\nFor example, it was proposed to use a double colon ( :: ) for type\nhints, solving two problems at once: disambiguating between type hints\nand other annotations, and changing the semantics to preclude runtime\nevaluation. There are several things wrong with this idea, however.\n\nIt\u2019s ugly. The single colon in Python has many uses, and all of\nthem look familiar because they resemble the use of the colon in\nEnglish text. This is a general rule of thumb by which Python\nabides for most forms of punctuation; the exceptions are typically\nwell known from other programming languages. But this use of :: is unheard of in English, and in other languages (e.g. C++) it is\nused as a scoping operator, which is a very different beast. In\ncontrast, the single colon for type hints reads naturally \u2013 and no\nwonder, since it was carefully designed for this purpose\n( the idea long predates PEP 3107 ). It is also used in the same\nfashion in other languages from Pascal to Swift. What would you do for return type annotations? It\u2019s actually a feature that type hints are evaluated at runtime. Making type hints available at runtime allows runtime type\ncheckers to be built on top of type hints. It catches mistakes even when the type checker is not run. Since\nit is a separate program, users may choose not to run it (or even\ninstall it), but might still want to use type hints as a concise\nform of documentation. Broken type hints are no use even for\ndocumentation. Because it\u2019s new syntax, using the double colon for type hints would\nlimit them to code that works with Python 3.5 only. By using\nexisting syntax, the current proposal can easily work for older\nversions of Python 3. (And in fact mypy supports Python 3.2 and\nnewer.) If type hints become successful we may well decide to add new syntax\nin the future to declare the type for variables, for example var age: int = 42 . If we were to use a double colon for\nargument type hints, for consistency we\u2019d have to use the same\nconvention for future syntax, perpetuating the ugliness.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Other forms of new syntax",
+      "section": "Other forms of new syntax",
+      "text": "A few other forms of alternative syntax have been proposed, e.g. the\nintroduction of a where keyword, and Cobra-inspired requires clauses. But these all share a problem with the double\ncolon: they won\u2019t work for earlier versions of Python 3. The same\nwould apply to a new __future__ import.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Other backwards compatible conventions",
+      "section": "Other backwards compatible conventions",
+      "text": "The ideas put forward include:\n\nA decorator, e.g. @typehints(name=str, returns=str) . This could\nwork, but it\u2019s pretty verbose (an extra line, and the argument names\nmust be repeated), and a far cry in elegance from the PEP 3107 notation. Stub files. We do want stub files, but they are primarily useful\nfor adding type hints to existing code that doesn\u2019t lend itself to\nadding type hints, e.g. 3rd party packages, code that needs to\nsupport both Python 2 and Python 3, and especially extension\nmodules. For most situations, having the annotations in line with\nthe function definitions makes them much more useful. Docstrings. There is an existing convention for docstrings, based\non the Sphinx notation ( :type arg1: description ). This is\npretty verbose (an extra line per parameter), and not very elegant.\nWe could also make up something new, but the annotation syntax is\nhard to beat (because it was designed for this very purpose).\n\nIt\u2019s also been proposed to simply wait another release. But what\nproblem would that solve? It would just be procrastination.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "PEP Development Process",
+      "section": "PEP Development Process",
+      "text": "A live draft for this PEP lives on GitHub . There is also an issue tracker , where much of the technical discussion takes\nplace.\n\nThe draft on GitHub is updated regularly in small increments. The official PEPS repo is (usually) only updated when a new draft\nis posted to python-dev.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Acknowledgements",
+      "section": "Acknowledgements",
+      "text": "This document could not be completed without valuable input,\nencouragement and advice from Jim Baker, Jeremy Siek, Michael Matson\nVitousek, Andrey Vlasovskikh, Radomir Dopieralski, Peter Ludemann,\nand the BDFL-Delegate, Mark Shannon.\n\nInfluences include existing languages, libraries and frameworks\nmentioned in PEP 482 . Many thanks to their creators, in alphabetical\norder: Stefan Behnel, William Edwards, Greg Ewing, Larry Hastings,\nAnders Hejlsberg, Alok Menghrajani, Travis E. Oliphant, Joe Pamer,\nRaoul-Gabriel Urma, and Julien Verlaguet.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Copyright",
+      "section": "Copyright",
+      "text": "This document has been placed in the public domain.",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "484",
+      "title": "Contents",
+      "section": "Contents",
+      "text": "Abstract Rationale and Goals Non-goals The meaning of annotations Type Definition Syntax Acceptable type hints Using None Type aliases Callable Generics User-defined generic types Scoping rules for type variables Instantiating generic classes and type erasure Arbitrary generic types as base classes Abstract generic types Type variables with an upper bound Covariance and contravariance The numeric tower Forward references Union types Support for singleton types in unions The Any type The NoReturn type The type of class objects Annotating instance and class methods Version and platform checking Runtime or type checking? Arbitrary argument lists and default argument values Positional-only arguments Annotating generator functions and coroutines Compatibility with other uses of function annotations Type comments Casts NewType helper function Stub Files Function/method overloading Storing and distributing stub files The Typeshed Repo Exceptions The typing Module Suggested syntax for Python 2.7 and straddling code Rejected Alternatives Which brackets for generic type parameters? What about existing uses of annotations? The problem of forward declarations The double colon Other forms of new syntax Other backwards compatible conventions PEP Development Process Acknowledgements Copyright",
+      "source_url": "https://peps.python.org/pep-0484/"
+    },
+    {
+      "pep": "572",
+      "title": "Abstract",
+      "section": "Abstract",
+      "text": "This is a proposal for creating a way to assign to variables within an\nexpression using the notation NAME := expr .\n\nAs part of this change, there is also an update to dictionary comprehension\nevaluation order to ensure key expressions are executed before value\nexpressions (allowing the key to be bound to a name and then re-used as part of\ncalculating the corresponding value).\n\nDuring discussion of this PEP, the operator became informally known as\n\u201cthe walrus operator\u201d. The construct\u2019s formal name is \u201cAssignment Expressions\u201d\n(as per the PEP title), but they may also be referred to as \u201cNamed Expressions\u201d\n(e.g. the CPython reference implementation uses that name internally).",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Rationale",
+      "section": "Rationale",
+      "text": "Naming the result of an expression is an important part of programming,\nallowing a descriptive name to be used in place of a longer expression,\nand permitting reuse. Currently, this feature is available only in\nstatement form, making it unavailable in list comprehensions and other\nexpression contexts.\n\nAdditionally, naming sub-parts of a large expression can assist an interactive\ndebugger, providing useful display hooks and partial results. Without a way to\ncapture sub-expressions inline, this would require refactoring of the original\ncode; with assignment expressions, this merely requires the insertion of a few name := markers. Removing the need to refactor reduces the likelihood that\nthe code be inadvertently changed as part of debugging (a common cause of\nHeisenbugs), and is easier to dictate to another programmer.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "The importance of real code",
+      "section": "The importance of real code",
+      "text": "During the development of this PEP many people (supporters and critics\nboth) have had a tendency to focus on toy examples on the one hand,\nand on overly complex examples on the other.\n\nThe danger of toy examples is twofold: they are often too abstract to\nmake anyone go \u201cooh, that\u2019s compelling\u201d, and they are easily refuted\nwith \u201cI would never write it that way anyway\u201d.\n\nThe danger of overly complex examples is that they provide a\nconvenient strawman for critics of the proposal to shoot down (\u201cthat\u2019s\nobfuscated\u201d).\n\nYet there is some use for both extremely simple and extremely complex\nexamples: they are helpful to clarify the intended semantics.\nTherefore, there will be some of each below.\n\nHowever, in order to be compelling , examples should be rooted in\nreal code, i.e. code that was written without any thought of this PEP,\nas part of a useful application, however large or small. Tim Peters\nhas been extremely helpful by going over his own personal code\nrepository and picking examples of code he had written that (in his\nview) would have been clearer if rewritten with (sparing) use of\nassignment expressions. His conclusion: the current proposal would\nhave allowed a modest but clear improvement in quite a few bits of\ncode.\n\nAnother use of real code is to observe indirectly how much value\nprogrammers place on compactness. Guido van Rossum searched through a\nDropbox code base and discovered some evidence that programmers value\nwriting fewer lines over shorter lines.\n\nCase in point: Guido found several examples where a programmer\nrepeated a subexpression, slowing down the program, in order to save\none line of code, e.g. instead of writing:\n\nthey would write:\n\nAnother example illustrates that programmers sometimes do more work to\nsave an extra level of indentation:\n\nThis code tries to match pattern2 even if pattern1 has a match\n(in which case the match on pattern2 is never used). The more\nefficient rewrite would have been:",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Syntax and semantics",
+      "section": "Syntax and semantics",
+      "text": "In most contexts where arbitrary Python expressions can be used, a named expression can appear. This is of the form NAME := expr where expr is any valid Python expression other than an\nunparenthesized tuple, and NAME is an identifier.\n\nThe value of such a named expression is the same as the incorporated\nexpression, with the additional side-effect that the target is assigned\nthat value:",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Exceptional cases",
+      "section": "Exceptional cases",
+      "text": "There are a few places where assignment expressions are not allowed,\nin order to avoid ambiguities or user confusion:\n\nUnparenthesized assignment expressions are prohibited at the top\nlevel of an expression statement. Example: y := f ( x ) # INVALID ( y := f ( x )) # Valid, though not recommended This rule is included to simplify the choice for the user between an\nassignment statement and an assignment expression \u2013 there is no\nsyntactic position where both are valid. Unparenthesized assignment expressions are prohibited at the top\nlevel of the right hand side of an assignment statement. Example: y0 = y1 := f ( x ) # INVALID y0 = ( y1 := f ( x )) # Valid, though discouraged Again, this rule is included to avoid two visually similar ways of\nsaying the same thing. Unparenthesized assignment expressions are prohibited for the value\nof a keyword argument in a call. Example: foo ( x = y := f ( x )) # INVALID foo ( x = ( y := f ( x ))) # Valid, though probably confusing This rule is included to disallow excessively confusing code, and\nbecause parsing keyword arguments is complex enough already. Unparenthesized assignment expressions are prohibited at the top\nlevel of a function default value. Example: def foo ( answer = p := 42 ): # INVALID ... def foo ( answer = ( p := 42 )): # Valid, though not great style ... This rule is included to discourage side effects in a position whose\nexact semantics are already confusing to many users (cf. the common\nstyle recommendation against mutable default values), and also to\necho the similar prohibition in calls (the previous bullet). Unparenthesized assignment expressions are prohibited as annotations\nfor arguments, return values and assignments. Example: def foo ( answer : p := 42 = 5 ): # INVALID ... def foo ( answer : ( p := 42 ) = 5 ): # Valid, but probably never useful ... The reasoning here is similar to the two previous cases; this\nungrouped assortment of symbols and operators composed of : and = is hard to read correctly. Unparenthesized assignment expressions are prohibited in lambda functions.\nExample: ( lambda : x := 1 ) # INVALID lambda : ( x := 1 ) # Valid, but unlikely to be useful ( x := lambda : 1 ) # Valid lambda line : ( m := re . match ( pattern , line )) and m . group ( 1 ) # Valid This allows lambda to always bind less tightly than := ; having a\nname binding at the top level inside a lambda function is unlikely to be of\nvalue, as there is no way to make use of it. In cases where the name will be\nused more than once, the expression is likely to need parenthesizing anyway,\nso this prohibition will rarely affect code. Assignment expressions inside of f-strings require parentheses. Example: >>> f ' { ( x := 10 ) } ' # Valid, uses assignment expression '10' >>> x = 10 >>> f ' { x : =10 } ' # Valid, passes '=10' to formatter ' 10' This shows that what looks like an assignment operator in an f-string is\nnot always an assignment operator. The f-string parser uses : to\nindicate formatting options. To preserve backwards compatibility,\nassignment operator usage inside of f-strings must be parenthesized.\nAs noted above, this usage of the assignment operator is not recommended.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Scope of the target",
+      "section": "Scope of the target",
+      "text": "An assignment expression does not introduce a new scope. In most\ncases the scope in which the target will be bound is self-explanatory:\nit is the current scope. If this scope contains a nonlocal or global declaration for the target, the assignment expression\nhonors that. A lambda (being an explicit, if anonymous, function\ndefinition) counts as a scope for this purpose.\n\nThere is one special case: an assignment expression occurring in a\nlist, set or dict comprehension or in a generator expression (below\ncollectively referred to as \u201ccomprehensions\u201d) binds the target in the\ncontaining scope, honoring a nonlocal or global declaration\nfor the target in that scope, if one exists. For the purpose of this\nrule the containing scope of a nested comprehension is the scope that\ncontains the outermost comprehension. A lambda counts as a containing\nscope.\n\nThe motivation for this special case is twofold. First, it allows us\nto conveniently capture a \u201cwitness\u201d for an any() expression, or a\ncounterexample for all() , for example:\n\nSecond, it allows a compact way of updating mutable state from a\ncomprehension, for example:\n\nHowever, an assignment expression target name cannot be the same as a for -target name appearing in any comprehension containing the\nassignment expression. The latter names are local to the\ncomprehension in which they appear, so it would be contradictory for a\ncontained use of the same name to refer to the scope containing the\noutermost comprehension instead.\n\nFor example, [i := i+1 for i in range(5)] is invalid: the for i part establishes that i is local to the comprehension, but the i := part insists that i is not local to the comprehension.\nThe same reason makes these examples invalid too:\n\nWhile it\u2019s technically possible to assign consistent semantics to these cases,\nit\u2019s difficult to determine whether those semantics actually make sense in the\nabsence of real use cases. Accordingly, the reference implementation [1] will ensure\nthat such cases raise SyntaxError , rather than executing with implementation\ndefined behaviour.\n\nThis restriction applies even if the assignment expression is never executed:\n\nFor the comprehension body (the part before the first \u201cfor\u201d keyword) and the\nfilter expression (the part after \u201cif\u201d and before any nested \u201cfor\u201d), this\nrestriction applies solely to target names that are also used as iteration\nvariables in the comprehension. Lambda expressions appearing in these\npositions introduce a new explicit function scope, and hence may use assignment\nexpressions with no additional restrictions.\n\nDue to design constraints in the reference implementation (the symbol table\nanalyser cannot easily detect when names are re-used between the leftmost\ncomprehension iterable expression and the rest of the comprehension), named\nexpressions are disallowed entirely as part of comprehension iterable\nexpressions (the part after each \u201cin\u201d, and before any subsequent \u201cif\u201d or\n\u201cfor\u201d keyword):\n\nA further exception applies when an assignment expression occurs in a\ncomprehension whose containing scope is a class scope. If the rules\nabove were to result in the target being assigned in that class\u2019s\nscope, the assignment expression is expressly invalid. This case also raises SyntaxError :\n\n(The reason for the latter exception is the implicit function scope created\nfor comprehensions \u2013 there is currently no runtime mechanism for a\nfunction to refer to a variable in the containing class scope, and we\ndo not want to add such a mechanism. If this issue ever gets resolved\nthis special case may be removed from the specification of assignment\nexpressions. Note that the problem already exists for using a\nvariable defined in the class scope from a comprehension.)\n\nSee Appendix B for some examples of how the rules for targets in\ncomprehensions translate to equivalent code.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Relative precedence of :=",
+      "section": "Relative precedence of :=",
+      "text": "The := operator groups more tightly than a comma in all syntactic\npositions where it is legal, but less tightly than all other operators,\nincluding or , and , not , and conditional expressions\n( A if C else B ). As follows from section\n\u201cExceptional cases\u201d above, it is never allowed at the same level as = . In case a different grouping is desired, parentheses should be\nused.\n\nThe := operator may be used directly in a positional function call\nargument; however it is invalid directly in a keyword argument.\n\nSome examples to clarify what\u2019s technically valid or invalid:\n\nMost of the \u201cvalid\u201d examples above are not recommended, since human\nreaders of Python source code who are quickly glancing at some code\nmay miss the distinction. But simple cases are not objectionable:\n\nThis PEP recommends always putting spaces around := , similar to PEP 8 \u2019s recommendation for = when used for assignment, whereas the\nlatter disallows spaces around = used for keyword arguments.)",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Change to evaluation order",
+      "section": "Change to evaluation order",
+      "text": "In order to have precisely defined semantics, the proposal requires\nevaluation order to be well-defined. This is technically not a new\nrequirement, as function calls may already have side effects. Python\nalready has a rule that subexpressions are generally evaluated from\nleft to right. However, assignment expressions make these side\neffects more visible, and we propose a single change to the current\nevaluation order:\n\nIn a dict comprehension {X: Y for ...} , Y is currently\nevaluated before X . We propose to change this so that X is\nevaluated before Y . (In a dict display like {X: Y} this is\nalready the case, and also in dict((X, Y) for ...) which should\nclearly be equivalent to the dict comprehension.)",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Differences between assignment expressions and assignment statements",
+      "section": "Differences between assignment expressions and assignment statements",
+      "text": "Most importantly, since := is an expression, it can be used in contexts\nwhere statements are illegal, including lambda functions and comprehensions.\n\nConversely, assignment expressions don\u2019t support the advanced features\nfound in assignment statements:\n\nMultiple targets are not directly supported: x = y = z = 0 # Equivalent: (z := (y := (x := 0))) Single assignment targets other than a single NAME are\nnot supported: # No equivalent a [ i ] = x self . rest = [] Priority around commas is different: x = 1 , 2 # Sets x to (1, 2) ( x := 1 , 2 ) # Sets x to 1 Iterable packing and unpacking (both regular or extended forms) are\nnot supported: # Equivalent needs extra parentheses loc = x , y # Use (loc := (x, y)) info = name , phone , * rest # Use (info := (name, phone, *rest)) # No equivalent px , py , pz = position name , phone , email , * other_info = contact Inline type annotations are not supported: # Closest equivalent is \"p: Optional[int]\" as a separate declaration p : Optional [ int ] = None Augmented assignment is not supported: total += tax # Equivalent: (total := total + tax)",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Specification changes during implementation",
+      "section": "Specification changes during implementation",
+      "text": "The following changes have been made based on implementation experience and\nadditional review after the PEP was first accepted and before Python 3.8 was\nreleased:\n\nfor consistency with other similar exceptions, and to avoid locking in an\nexception name that is not necessarily going to improve clarity for end users,\nthe originally proposed TargetScopeError subclass of SyntaxError was\ndropped in favour of just raising SyntaxError directly. [3] due to a limitation in CPython\u2019s symbol table analysis process, the reference\nimplementation raises SyntaxError for all uses of named expressions inside\ncomprehension iterable expressions, rather than only raising them when the\nnamed expression target conflicts with one of the iteration variables in the\ncomprehension. This could be revisited given sufficiently compelling examples,\nbut the extra complexity needed to implement the more selective restriction\ndoesn\u2019t seem worthwhile for purely hypothetical use cases.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Simplifying list comprehensions",
+      "section": "Simplifying list comprehensions",
+      "text": "A list comprehension can map and filter efficiently by capturing\nthe condition:\n\nSimilarly, a subexpression can be reused within the main expression, by\ngiving it a name on first use:\n\nNote that in both cases the variable y is bound in the containing\nscope (i.e. at the same level as results or stuff ).",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Capturing condition values",
+      "section": "Capturing condition values",
+      "text": "Assignment expressions can be used to good effect in the header of\nan if or while statement:\n\nParticularly with the while loop, this can remove the need to have an\ninfinite loop, an assignment, and a condition. It also creates a smooth\nparallel between a loop which simply uses a function call as its condition,\nand one which uses that as its condition but also uses the actual value.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Fork",
+      "section": "Fork",
+      "text": "An example from the low-level UNIX world:",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Rejected alternative proposals",
+      "section": "Rejected alternative proposals",
+      "text": "Proposals broadly similar to this one have come up frequently on python-ideas.\nBelow are a number of alternative syntaxes, some of them specific to\ncomprehensions, which have been rejected in favour of the one given above.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Changing the scope rules for comprehensions",
+      "section": "Changing the scope rules for comprehensions",
+      "text": "A previous version of this PEP proposed subtle changes to the scope\nrules for comprehensions, to make them more usable in class scope and\nto unify the scope of the \u201coutermost iterable\u201d and the rest of the\ncomprehension. However, this part of the proposal would have caused\nbackwards incompatibilities, and has been withdrawn so the PEP can\nfocus on assignment expressions.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Alternative spellings",
+      "section": "Alternative spellings",
+      "text": "Broadly the same semantics as the current proposal, but spelled differently.\n\nEXPR as NAME : stuff = [[ f ( x ) as y , x / y ] for x in range ( 5 )] Since EXPR as NAME already has meaning in import , except and with statements (with different semantics), this\nwould create unnecessary confusion or require special-casing\n(e.g. to forbid assignment within the headers of these statements). (Note that with EXPR as VAR does not simply assign the value\nof EXPR to VAR \u2013 it calls EXPR.__enter__() and assigns\nthe result of that to VAR .) Additional reasons to prefer := over this spelling include: In if f(x) as y the assignment target doesn\u2019t jump out at you\n\u2013 it just reads like if f x blah blah and it is too similar\nvisually to if f(x) and y . In all other situations where an as clause is allowed, even\nreaders with intermediary skills are led to anticipate that\nclause (however optional) by the keyword that starts the line,\nand the grammar ties that keyword closely to the as clause: import foo as bar except Exc as var with ctxmgr() as var To the contrary, the assignment expression does not belong to the if or while that starts the line, and we intentionally\nallow assignment expressions in other contexts as well. The parallel cadence between NAME = EXPR if NAME := EXPR reinforces the visual recognition of assignment expressions. EXPR -> NAME : stuff = [[ f ( x ) -> y , x / y ] for x in range ( 5 )] This syntax is inspired by languages such as R and Haskell, and some\nprogrammable calculators. (Note that a left-facing arrow y <- f(x) is\nnot possible in Python, as it would be interpreted as less-than and unary\nminus.) This syntax has a slight advantage over \u2018as\u2019 in that it does not\nconflict with with , except and import , but otherwise is\nequivalent. But it is entirely unrelated to Python\u2019s other use of -> (function return type annotations), and compared to := (which dates back to Algol-58) it has a much weaker tradition. Adorning statement-local names with a leading dot: stuff = [[( f ( x ) as . y ), x /. y ] for x in range ( 5 )] # with \"as\" stuff = [[( . y := f ( x )), x /. y ] for x in range ( 5 )] # with \":=\" This has the advantage that leaked usage can be readily detected, removing\nsome forms of syntactic ambiguity. However, this would be the only place\nin Python where a variable\u2019s scope is encoded into its name, making\nrefactoring harder. Adding a where: to any statement to create local name bindings: value = x ** 2 + 2 * x where : x = spam ( 1 , 4 , 7 , q ) Execution order is inverted (the indented body is performed first, followed\nby the \u201cheader\u201d). This requires a new keyword, unless an existing keyword\nis repurposed (most likely with: ). See PEP 3150 for prior discussion\non this subject (with the proposed keyword being given: ). TARGET from EXPR : stuff = [[ y from f ( x ), x / y ] for x in range ( 5 )] This syntax has fewer conflicts than as does (conflicting only with the raise Exc from Exc notation), but is otherwise comparable to it. Instead\nof paralleling with expr as target: (which can be useful but can also be\nconfusing), this has no parallels, but is evocative.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Special-casing conditional statements",
+      "section": "Special-casing conditional statements",
+      "text": "One of the most popular use-cases is if and while statements. Instead\nof a more general solution, this proposal enhances the syntax of these two\nstatements to add a means of capturing the compared value:\n\nThis works beautifully if and ONLY if the desired condition is based on the\ntruthiness of the captured value. It is thus effective for specific\nuse-cases (regex matches, socket reads that return '' when done), and\ncompletely useless in more complicated cases (e.g. where the condition is f(x) < 0 and you want to capture the value of f(x) ). It also has\nno benefit to list comprehensions.\n\nAdvantages: No syntactic ambiguities. Disadvantages: Answers only a fraction\nof possible use-cases, even in if / while statements.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Special-casing comprehensions",
+      "section": "Special-casing comprehensions",
+      "text": "Another common use-case is comprehensions (list/set/dict, and genexps). As\nabove, proposals have been made for comprehension-specific solutions.\n\nwhere , let , or given : stuff = [( y , x / y ) where y = f ( x ) for x in range ( 5 )] stuff = [( y , x / y ) let y = f ( x ) for x in range ( 5 )] stuff = [( y , x / y ) given y = f ( x ) for x in range ( 5 )] This brings the subexpression to a location in between the \u2018for\u2019 loop and\nthe expression. It introduces an additional language keyword, which creates\nconflicts. Of the three, where reads the most cleanly, but also has the\ngreatest potential for conflict (e.g. SQLAlchemy and numpy have where methods, as does tkinter.dnd.Icon in the standard library). with NAME = EXPR : stuff = [( y , x / y ) with y = f ( x ) for x in range ( 5 )] As above, but reusing the with keyword. Doesn\u2019t read too badly, and needs\nno additional language keyword. Is restricted to comprehensions, though,\nand cannot as easily be transformed into \u201clonghand\u201d for-loop syntax. Has\nthe C problem that an equals sign in an expression can now create a name\nbinding, rather than performing a comparison. Would raise the question of\nwhy \u201cwith NAME = EXPR:\u201d cannot be used as a statement on its own. with EXPR as NAME : stuff = [( y , x / y ) with f ( x ) as y for x in range ( 5 )] As per option 2, but using as rather than an equals sign. Aligns\nsyntactically with other uses of as for name binding, but a simple\ntransformation to for-loop longhand would create drastically different\nsemantics; the meaning of with inside a comprehension would be\ncompletely different from the meaning as a stand-alone statement, while\nretaining identical syntax.\n\nRegardless of the spelling chosen, this introduces a stark difference between\ncomprehensions and the equivalent unrolled long-hand form of the loop. It is\nno longer possible to unwrap the loop into statement form without reworking\nany name bindings. The only keyword that can be repurposed to this task is with , thus giving it sneakily different semantics in a comprehension than\nin a statement; alternatively, a new keyword is needed, with all the costs\ntherein.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Lowering operator precedence",
+      "section": "Lowering operator precedence",
+      "text": "There are two logical precedences for the := operator. Either it should\nbind as loosely as possible, as does statement-assignment; or it should bind\nmore tightly than comparison operators. Placing its precedence between the\ncomparison and arithmetic operators (to be precise: just lower than bitwise\nOR) allows most uses inside while and if conditions to be spelled\nwithout parentheses, as it is most likely that you wish to capture the value\nof something, then perform a comparison on it:\n\nOnce find() returns -1, the loop terminates. If := binds as loosely as = does, this would capture the result of the comparison (generally either True or False ), which is less useful.\n\nWhile this behaviour would be convenient in many situations, it is also harder\nto explain than \u201cthe := operator behaves just like the assignment statement\u201d,\nand as such, the precedence for := has been made as close as possible to\nthat of = (with the exception that it binds tighter than comma).",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Allowing commas to the right",
+      "section": "Allowing commas to the right",
+      "text": "Some critics have claimed that the assignment expressions should allow\nunparenthesized tuples on the right, so that these two would be equivalent:\n\n(With the current version of the proposal, the latter would be\nequivalent to ((point := x), y) .)\n\nHowever, adopting this stance would logically lead to the conclusion\nthat when used in a function call, assignment expressions also bind\nless tight than comma, so we\u2019d have the following confusing equivalence:\n\nThe less confusing option is to make := bind more tightly than comma.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Always requiring parentheses",
+      "section": "Always requiring parentheses",
+      "text": "It\u2019s been proposed to just always require parentheses around an\nassignment expression. This would resolve many ambiguities, and\nindeed parentheses will frequently be needed to extract the desired\nsubexpression. But in the following cases the extra parentheses feel\nredundant:",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Why not just turn existing assignment into an expression?",
+      "section": "Why not just turn existing assignment into an expression?",
+      "text": "C and its derivatives define the = operator as an expression, rather than\na statement as is Python\u2019s way. This allows assignments in more contexts,\nincluding contexts where comparisons are more common. The syntactic similarity\nbetween if (x == y) and if (x = y) belies their drastically different\nsemantics. Thus this proposal uses := to clarify the distinction.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "With assignment expressions, why bother with assignment statements?",
+      "section": "With assignment expressions, why bother with assignment statements?",
+      "text": "The two forms have different flexibilities. The := operator can be used\ninside a larger expression; the = statement can be augmented to += and\nits friends, can be chained, and can assign to attributes and subscripts.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Why not use a sublocal scope and prevent namespace pollution?",
+      "section": "Why not use a sublocal scope and prevent namespace pollution?",
+      "text": "Previous revisions of this proposal involved sublocal scope (restricted to a\nsingle statement), preventing name leakage and namespace pollution. While a\ndefinite advantage in a number of situations, this increases complexity in\nmany others, and the costs are not justified by the benefits. In the interests\nof language simplicity, the name bindings created here are exactly equivalent\nto any other name bindings, including that usage at class or module scope will\ncreate externally-visible names. This is no different from for loops or\nother constructs, and can be solved the same way: del the name once it is\nno longer needed, or prefix it with an underscore.\n\n(The author wishes to thank Guido van Rossum and Christoph Groth for their\nsuggestions to move the proposal in this direction. [2] )",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Style guide recommendations",
+      "section": "Style guide recommendations",
+      "text": "As expression assignments can sometimes be used equivalently to statement\nassignments, the question of which should be preferred will arise. For the\nbenefit of style guides such as PEP 8 , two recommendations are suggested.\n\nIf either assignment statements or assignment expressions can be\nused, prefer statements; they are a clear declaration of intent. If using assignment expressions would lead to ambiguity about\nexecution order, restructure it to use statements instead.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Acknowledgements",
+      "section": "Acknowledgements",
+      "text": "The authors wish to thank Alyssa Coghlan and Steven D\u2019Aprano for their\nconsiderable contributions to this proposal, and members of the\ncore-mentorship mailing list for assistance with implementation.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Appendix A: Tim Peters\u2019s findings",
+      "section": "Appendix A: Tim Peters\u2019s findings",
+      "text": "Here\u2019s a brief essay Tim Peters wrote on the topic.\n\nI dislike \u201cbusy\u201d lines of code, and also dislike putting conceptually\nunrelated logic on a single line. So, for example, instead of:\n\nI prefer:\n\ninstead. So I suspected I\u2019d find few places I\u2019d want to use\nassignment expressions. I didn\u2019t even consider them for lines already\nstretching halfway across the screen. In other cases, \u201cunrelated\u201d\nruled:\n\nis a vast improvement over the briefer:\n\nThe original two statements are doing entirely different conceptual\nthings, and slamming them together is conceptually insane.\n\nIn other cases, combining related logic made it harder to understand,\nsuch as rewriting:\n\nas the briefer:\n\nThe while test there is too subtle, crucially relying on strict\nleft-to-right evaluation in a non-short-circuiting or method-chaining\ncontext. My brain isn\u2019t wired that way.\n\nBut cases like that were rare. Name binding is very frequent, and\n\u201csparse is better than dense\u201d does not mean \u201calmost empty is better\nthan sparse\u201d. For example, I have many functions that return None or 0 to communicate \u201cI have nothing useful to return in this case,\nbut since that\u2019s expected often I\u2019m not going to annoy you with an\nexception\u201d. This is essentially the same as regular expression search\nfunctions returning None when there is no match. So there was lots\nof code of the form:\n\nI find that clearer, and certainly a bit less typing and\npattern-matching reading, as:\n\nIt\u2019s also nice to trade away a small amount of horizontal whitespace\nto get another _line_ of surrounding code on screen. I didn\u2019t give\nmuch weight to this at first, but it was so very frequent it added up,\nand I soon enough became annoyed that I couldn\u2019t actually run the\nbriefer code. That surprised me!\n\nThere are other cases where assignment expressions really shine.\nRather than pick another from my code, Kirill Balunov gave a lovely\nexample from the standard library\u2019s copy() function in copy.py :\n\nThe ever-increasing indentation is semantically misleading: the logic\nis conceptually flat, \u201cthe first test that succeeds wins\u201d:\n\nUsing easy assignment expressions allows the visual structure of the\ncode to emphasize the conceptual flatness of the logic;\never-increasing indentation obscured it.\n\nA smaller example from my code delighted me, both allowing to put\ninherently related logic in a single line, and allowing to remove an\nannoying \u201cartificial\u201d indentation level:\n\nbecame:\n\nThat if is about as long as I want my lines to get, but remains easy\nto follow.\n\nSo, in all, in most lines binding a name, I wouldn\u2019t use assignment\nexpressions, but because that construct is so very frequent, that\nleaves many places I would. In most of the latter, I found a small\nwin that adds up due to how often it occurs, and in the rest I found a\nmoderate to major win. I\u2019d certainly use it more often than ternary if , but significantly less often than augmented assignment.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "A numeric example",
+      "section": "A numeric example",
+      "text": "I have another example that quite impressed me at the time.\n\nWhere all variables are positive integers, and a is at least as large\nas the n\u2019th root of x, this algorithm returns the floor of the n\u2019th\nroot of x (and roughly doubling the number of accurate bits per\niteration):\n\nIt\u2019s not obvious why that works, but is no more obvious in the \u201cloop\nand a half\u201d form. It\u2019s hard to prove correctness without building on\nthe right insight (the \u201carithmetic mean - geometric mean inequality\u201d),\nand knowing some non-trivial things about how nested floor functions\nbehave. That is, the challenges are in the math, not really in the\ncoding.\n\nIf you do know all that, then the assignment-expression form is easily\nread as \u201cwhile the current guess is too large, get a smaller guess\u201d,\nwhere the \u201ctoo large?\u201d test and the new guess share an expensive\nsub-expression.\n\nTo my eyes, the original form is harder to understand:",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Appendix B: Rough code translations for comprehensions",
+      "section": "Appendix B: Rough code translations for comprehensions",
+      "text": "This appendix attempts to clarify (though not specify) the rules when\na target occurs in a comprehension or in a generator expression.\nFor a number of illustrative examples we show the original code,\ncontaining a comprehension, and the translation, where the\ncomprehension has been replaced by an equivalent generator function\nplus some scaffolding.\n\nSince [x for ...] is equivalent to list(x for ...) these\nexamples all use list comprehensions without loss of generality.\nAnd since these examples are meant to clarify edge cases of the rules,\nthey aren\u2019t trying to look like real code.\n\nNote: comprehensions are already implemented via synthesizing nested\ngenerator functions like those in this appendix. The new part is\nadding appropriate declarations to establish the intended scope of\nassignment expression targets (the same scope they resolve to as if\nthe assignment were performed in the block containing the outermost\ncomprehension). For type inference purposes, these illustrative\nexpansions do not imply that assignment expression targets are always\nOptional (but they do indicate the target binding scope).\n\nLet\u2019s start with a reminder of what code is generated for a generator\nexpression without assignment expression.\n\nOriginal code (EXPR usually references VAR): def f (): a = [ EXPR for VAR in ITERABLE ] Translation (let\u2019s not worry about name conflicts): def f (): def genexpr ( iterator ): for VAR in iterator : yield EXPR a = list ( genexpr ( iter ( ITERABLE )))\n\nLet\u2019s add a simple assignment expression.\n\nOriginal code: def f (): a = [ TARGET := EXPR for VAR in ITERABLE ] Translation: def f (): if False : TARGET = None # Dead code to ensure TARGET is a local variable def genexpr ( iterator ): nonlocal TARGET for VAR in iterator : TARGET = EXPR yield TARGET a = list ( genexpr ( iter ( ITERABLE )))\n\nLet\u2019s add a global TARGET declaration in f() .\n\nOriginal code: def f (): global TARGET a = [ TARGET := EXPR for VAR in ITERABLE ] Translation: def f (): global TARGET def genexpr ( iterator ): global TARGET for VAR in iterator : TARGET = EXPR yield TARGET a = list ( genexpr ( iter ( ITERABLE )))\n\nOr instead let\u2019s add a nonlocal TARGET declaration in f() .\n\nOriginal code: def g (): TARGET = ... def f (): nonlocal TARGET a = [ TARGET := EXPR for VAR in ITERABLE ] Translation: def g (): TARGET = ... def f (): nonlocal TARGET def genexpr ( iterator ): nonlocal TARGET for VAR in iterator : TARGET = EXPR yield TARGET a = list ( genexpr ( iter ( ITERABLE )))\n\nFinally, let\u2019s nest two comprehensions.\n\nOriginal code: def f (): a = [[ TARGET := i for i in range ( 3 )] for j in range ( 2 )] # I.e., a = [[0, 1, 2], [0, 1, 2]] print ( TARGET ) # prints 2 Translation: def f (): if False : TARGET = None def outer_genexpr ( outer_iterator ): nonlocal TARGET def inner_generator ( inner_iterator ): nonlocal TARGET for i in inner_iterator : TARGET = i yield i for j in outer_iterator : yield list ( inner_generator ( range ( 3 ))) a = list ( outer_genexpr ( range ( 2 ))) print ( TARGET )",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Appendix C: No Changes to Scope Semantics",
+      "section": "Appendix C: No Changes to Scope Semantics",
+      "text": "Because it has been a point of confusion, note that nothing about Python\u2019s\nscoping semantics is changed. Function-local scopes continue to be resolved\nat compile time, and to have indefinite temporal extent at run time (\u201cfull\nclosures\u201d). Example:\n\nThen:",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Copyright",
+      "section": "Copyright",
+      "text": "This document has been placed in the public domain.",
+      "source_url": "https://peps.python.org/pep-0572/"
+    },
+    {
+      "pep": "572",
+      "title": "Contents",
+      "section": "Contents",
+      "text": "Abstract Rationale The importance of real code Syntax and semantics Exceptional cases Scope of the target Relative precedence of := Change to evaluation order Differences between assignment expressions and assignment statements Specification changes during implementation Examples Examples from the Python standard library site.py _pydecimal.py copy.py datetime.py sysconfig.py Simplifying list comprehensions Capturing condition values Fork Rejected alternative proposals Changing the scope rules for comprehensions Alternative spellings Special-casing conditional statements Special-casing comprehensions Lowering operator precedence Allowing commas to the right Always requiring parentheses Frequently Raised Objections Why not just turn existing assignment into an expression? With assignment expressions, why bother with assignment statements? Why not use a sublocal scope and prevent namespace pollution? Style guide recommendations Acknowledgements Appendix A: Tim Peters\u2019s findings A numeric example Appendix B: Rough code translations for comprehensions Appendix C: No Changes to Scope Semantics References Copyright",
+      "source_url": "https://peps.python.org/pep-0572/"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "pep": "8",
+    "slug": "pep-0008",
+    "source_url": "https://peps.python.org/pep-0008/",
+    "file": "/private/tmp/p45home/rag-portfolio/data/corpus/pep-0008.json"
+  },
+  {
+    "pep": "20",
+    "slug": "pep-0020",
+    "source_url": "https://peps.python.org/pep-0020/",
+    "file": "/private/tmp/p45home/rag-portfolio/data/corpus/pep-0020.json"
+  },
+  {
+    "pep": "257",
+    "slug": "pep-0257",
+    "source_url": "https://peps.python.org/pep-0257/",
+    "file": "/private/tmp/p45home/rag-portfolio/data/corpus/pep-0257.json"
+  },
+  {
+    "pep": "484",
+    "slug": "pep-0484",
+    "source_url": "https://peps.python.org/pep-0484/",
+    "file": "/private/tmp/p45home/rag-portfolio/data/corpus/pep-0484.json"
+  },
+  {
+    "pep": "572",
+    "slug": "pep-0572",
+    "source_url": "https://peps.python.org/pep-0572/",
+    "file": "/private/tmp/p45home/rag-portfolio/data/corpus/pep-0572.json"
+  }
+]
